@@ -46,7 +46,6 @@ const projects = (await getProjects()).filter((project) => project.data.featured
         <p>{profile.program}</p>
         <dl class="education-details">
           <div><dt>Graduation</dt><dd>{profile.graduation}</dd></div>
-          <div><dt>Co-op availability</dt><dd>{profile.coOpAvailability}</dd></div>
           <div><dt>Relevant courses</dt><dd>{profile.courses.join(', ')}</dd></div>
         </dl>
       </div>
