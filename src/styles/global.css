@@ -12,18 +12,20 @@
   --slate: #547792;
   --mist: #94b4c1;
   --sand: #eae0cf;
-  --paper: light-dark(var(--sand), var(--navy));
-  --panel: light-dark(color-mix(in srgb, var(--sand) 72%, var(--mist)), color-mix(in srgb, var(--navy) 76%, var(--slate)));
+  --night: #0c1618;
+  --peach: #ffdccd;
+  --paper: light-dark(var(--sand), var(--night));
+  --panel: light-dark(color-mix(in srgb, var(--sand) 72%, var(--mist)), color-mix(in srgb, var(--night) 89%, var(--sand)));
   --ink: light-dark(var(--navy), var(--sand));
-  --muted: light-dark(color-mix(in srgb, var(--navy) 60%, var(--slate)), color-mix(in srgb, var(--mist) 68%, var(--sand)));
-  --accent: light-dark(color-mix(in srgb, var(--navy) 75%, var(--slate)), color-mix(in srgb, var(--mist) 63%, var(--sand)));
-  --spark: light-dark(var(--slate), var(--mist));
-  --sand-panel: light-dark(color-mix(in srgb, var(--sand) 86%, var(--slate)), color-mix(in srgb, var(--navy) 85%, var(--sand)));
-  --slate-panel: light-dark(color-mix(in srgb, var(--sand) 52%, var(--mist)), color-mix(in srgb, var(--navy) 64%, var(--slate)));
-  --line: light-dark(color-mix(in srgb, var(--sand) 66%, var(--slate)), var(--slate));
-  --button: light-dark(var(--navy), var(--mist));
-  --button-hover: light-dark(color-mix(in srgb, var(--navy) 64%, var(--slate)), color-mix(in srgb, var(--mist) 66%, var(--sand)));
-  --button-ink: light-dark(var(--sand), var(--navy));
+  --muted: light-dark(color-mix(in srgb, var(--navy) 60%, var(--slate)), color-mix(in srgb, var(--sand) 75%, var(--mist)));
+  --accent: light-dark(color-mix(in srgb, var(--navy) 75%, var(--slate)), var(--peach));
+  --spark: light-dark(var(--slate), var(--peach));
+  --sand-panel: light-dark(color-mix(in srgb, var(--sand) 86%, var(--slate)), color-mix(in srgb, var(--night) 85%, var(--peach)));
+  --slate-panel: light-dark(color-mix(in srgb, var(--sand) 52%, var(--mist)), color-mix(in srgb, var(--night) 84%, var(--mist)));
+  --line: light-dark(color-mix(in srgb, var(--sand) 66%, var(--slate)), color-mix(in srgb, var(--night) 64%, var(--mist)));
+  --button: light-dark(var(--navy), var(--peach));
+  --button-hover: light-dark(color-mix(in srgb, var(--navy) 64%, var(--slate)), var(--sand));
+  --button-ink: light-dark(var(--sand), var(--night));
   --gutter: clamp(20px, 5.5vw, 88px);
 }
 
@@ -362,6 +364,7 @@
   .awards-list > div { border-bottom: 1px solid var(--line); padding-block: 8px; }
   .awards-list dt, .skills-list dt { font-weight: 590; }
   .awards-list dd { font-size: 0.9rem; color: var(--muted); }
+  .awards-list p + p { margin-top: 4px; }
   .skills-list > div { border-bottom: 1px solid var(--line); padding-block: 12px; }
   .skills-list > div:first-child { padding-top: 0; }
 
@@ -435,7 +438,7 @@
   .detail-body section + section { margin-top: 40px; }
   .detail-body h2 { font: 400 clamp(2.45rem, 4vw, 3.65rem) / 1.05 var(--font-display); }
   .detail-body p { color: var(--muted); margin-top: 10px; }
-  .detail-links { margin-top: 18px; }
+  .detail-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; }
 
   .next-project {
     border-block: 1px solid var(--line);

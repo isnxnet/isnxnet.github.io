@@ -48,7 +48,7 @@ The profile follows the supplied résumé’s education, technical projects, ski
 }
 ```
 
-Add a `summary` for the homepage and detail page, `sections` with `heading` and `paragraphs` fields for the case study, and `links` with `label` and `url` fields for public resources. Optional fields include `subtitle`, `period`, `coverCaption`, and `accent` (`mist`, `sand`, or `slate`). The existing covers are editorial illustrations. See `src/content.config.ts` for the full schema.
+Add a `summary` for the homepage and detail page, `sections` with `heading` and `paragraphs` fields for the case study, and `links` with `label` and `url` fields for public resources. For a hosted paper, place the PDF under `public/papers/` and give its URL as `/papers/filename.pdf`. Optional fields include `subtitle`, `period`, `coverCaption`, and `accent` (`mist`, `sand`, or `slate`). The existing covers are editorial illustrations. See `src/content.config.ts` for the full schema.
 
 ## Deploy to GitHub Pages
 

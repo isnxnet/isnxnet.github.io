@@ -1,9 +1,10 @@
 {
-  "title": "Untitled 2D action roguelike",
+  "title": "AshBound",
   "category": "Personal project",
+  "subtitle": "An offline 2D action roguelite for Windows",
   "period": "April 2025 – Present",
   "accent": "mist",
-  "summary": "A Unity and C# game in development that combines platforming, combat, and interconnected dungeon environments.",
+  "summary": "A Unity and C# game about descending through an underground kingdom, fighting through linked platforming rooms, and assembling a loadout before taking on the Warden.",
   "cover": "../../assets/roguelike.webp",
   "coverAlt": "Abstract pixel shapes arranged on a dark grid",
   "coverCaption": "Editorial illustration",
@@ -11,12 +12,15 @@
   "order": 5,
   "sections": [
     {
-      "heading": "Gameplay systems",
-      "paragraphs": ["I’m designing character selection, weapon mechanics, enemy behaviour, loot generation, and item synergies."]
+      "heading": "Sanctuary Hall and the Forgotten Prison",
+      "paragraphs": ["Players start in Sanctuary Hall, where they can try different weapons before entering the Forgotten Prison. The current prototype links five dungeon levels with encounters, vaults, vendors, and rest points leading up to the Warden."]
     },
     {
-      "heading": "Iteration",
-      "paragraphs": ["I’m testing and refining character movement, combat responsiveness, and interactions between gameplay systems."]
+      "heading": "Combat, loadouts, and seeds",
+      "paragraphs": ["Movement includes air jumps, dashes, and downward attacks that can bounce off enemies. Players can carry two weapons, bind relics, and spend marks on supplies or upgrades. Runs can be replayed by seed, and the prototype supports keyboard and gamepad input."]
     }
+  ],
+  "links": [
+    { "label": "View AshBound on GitHub", "url": "https://github.com/isnxnet/AshBound" }
   ]
 }

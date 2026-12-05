@@ -55,7 +55,7 @@ const projects = (await getProjects()).filter((project) => project.data.featured
 
   <section id="projects" class="shell portfolio-section" aria-labelledby="projects-title">
     <div class="section-heading project-heading">
-      <h2 id="projects-title">Selected projects</h2>
+      <h2 id="projects-title">Technical Projects</h2>
       <p>Engineering, software, and academic research.</p>
     </div>
     <div class="project-grid grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2">
@@ -82,9 +82,17 @@ const projects = (await getProjects()).filter((project) => project.data.featured
           ))}
         </div>
         <div class="experience-extra">
-          <h3 class="eyebrow">Awards</h3>
+          <h3 class="eyebrow">Awards &amp; distinctions</h3>
           <dl class="awards-list">
-            {profile.awards.map(({ title, issuer, year }) => <div><dt>{title}</dt><dd>{issuer} <span aria-hidden="true">·</span> {year}</dd></div>)}
+            {profile.awards.map(({ title, organization, date, detail }) => (
+              <div>
+                <dt>{title}</dt>
+                <dd>
+                  <p>{organization} <span aria-hidden="true">·</span> {date}</p>
+                  {detail && <p>{detail}</p>}
+                </dd>
+              </div>
+            ))}
           </dl>
         </div>
         <div class="experience-extra">

@@ -1,9 +1,10 @@
 {
-  "title": "Academic research and literature management tool",
+  "title": "PaperWeb",
   "category": "Personal project",
+  "subtitle": "An offline research library and literature review workspace",
   "period": "October 2026 – Present",
   "accent": "mist",
-  "summary": "A desktop workspace in development for organizing academic publications and research materials.",
+  "summary": "A desktop research library for collecting papers, annotating PDFs, tracing citations, and building source-linked literature reviews.",
   "cover": "../../assets/literature-management.webp",
   "coverAlt": "Abstract sheets and linked nodes on blue drafting paper",
   "coverCaption": "Editorial illustration",
@@ -11,12 +12,19 @@
   "order": 3,
   "sections": [
     {
-      "heading": "Research workspace",
-      "paragraphs": ["I’m designing an interactive workspace that brings document management and knowledge visualization together."]
+      "heading": "Library and PDF reader",
+      "paragraphs": ["PaperWeb imports PDFs and bibliographic records into a local library. Full-text search covers papers, notes, and annotations. A result can open directly to the matching PDF page. The reader stores annotations and reading progress with the corresponding attachment."]
     },
     {
-      "heading": "Relationships between publications",
-      "paragraphs": ["I’m exploring how graph-based views can represent connections between academic publications and research topics."]
+      "heading": "Evidence and citation networks",
+      "paragraphs": ["A review matrix can connect observations to specific PDF pages or annotations. The knowledge graph displays papers, authors, and topics and distinguishes verified citation relationships from similarity and unverified references."]
+    },
+    {
+      "heading": "Local storage and export",
+      "paragraphs": ["The full review workflow works offline. Libraries, annotations, and search indexes stay on the device. PaperWeb exports bibliographies, Markdown notes, review matrices, and reports. Optional literature discovery connects to Crossref, arXiv, and PubMed when enabled."]
     }
+  ],
+  "links": [
+    { "label": "View PaperWeb on GitHub", "url": "https://github.com/isnxnet/PaperWeb" }
   ]
 }

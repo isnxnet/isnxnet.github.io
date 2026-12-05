@@ -1,10 +1,10 @@
 {
   "title": "LensLab",
   "category": "Personal project",
-  "subtitle": "Photography management and image analysis",
+  "subtitle": "A local desktop studio for photography",
   "period": "November 2026 – Present",
   "accent": "slate",
-  "summary": "A Python desktop application in development for organizing, comparing, and analyzing digital photographs.",
+  "summary": "A desktop photography application for organizing a library, measuring image characteristics, comparing up to four frames, and making non-destructive edits.",
   "cover": "../../assets/lenslab.webp",
   "coverAlt": "Two landscape studies beside an abstract tonal histogram",
   "coverCaption": "Editorial illustration",
@@ -12,12 +12,19 @@
   "order": 2,
   "sections": [
     {
-      "heading": "Photo comparison",
-      "paragraphs": ["I’m developing a desktop interface for managing a photo library and comparing images side by side."]
+      "heading": "Library and workflow",
+      "paragraphs": ["LensLab imports photos in place, leaving the originals in their existing folders. The library supports tagging, ratings, virtual albums, and filters for camera, lens, dates, and other metadata. It runs locally without an account or network connection."]
     },
     {
-      "heading": "Image analysis",
-      "paragraphs": ["The analysis tools I’m incorporating cover sharpness, exposure, noise, colour distribution, and EXIF metadata."]
+      "heading": "Measurement and comparison",
+      "paragraphs": ["The analysis workspace provides histograms, clipping and focus overlays, detail and noise maps, and measurements on user-selected regions. Comparison views synchronize zoom and pan and can show a metadata and measurements table across four photos."]
+    },
+    {
+      "heading": "Editing and output",
+      "paragraphs": ["Exposure, colour, and detail adjustments are stored as edit recipes. Exports render from the full-resolution source and can include edited images, contact sheets, and measurement reports. The application uses Python, PySide6, OpenCV, NumPy, and SQLite."]
     }
+  ],
+  "links": [
+    { "label": "View LensLab on GitHub", "url": "https://github.com/isnxnet/LensLab" }
   ]
 }

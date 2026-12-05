@@ -4,7 +4,7 @@
   "subtitle": "Real-time audio-to-colour visualization",
   "period": "September 2026 – December 2026",
   "accent": "sand",
-  "summary": "A real-time audio visualization project designed to make gaming audio more accessible.",
+  "summary": "An accessibility project that turns a PC’s audio spectrum into a continuously updated colour signal for visual feedback during games.",
   "cover": "../../assets/lightmap.webp",
   "coverAlt": "A waveform above a series of coloured frequency bands",
   "coverCaption": "Editorial illustration",
@@ -12,12 +12,15 @@
   "order": 1,
   "sections": [
     {
-      "heading": "Signal processing",
-      "paragraphs": ["I co-developed the technical specifications and designed a pipeline for system audio capture, FFT spectrum analysis, and frequency-amplitude colour mapping."]
+      "heading": "From sound to colour",
+      "paragraphs": ["LightMap captures system audio and uses a fast Fourier transform (FFT) to estimate its frequency spectrum. It maps frequency and normalized amplitude onto a two-dimensional colour map and combines the sampled colours into one RGB output."]
     },
     {
       "heading": "Accessibility",
-      "paragraphs": ["I designed accessibility features and graphical interface improvements for players who are deaf or hard of hearing."]
+      "paragraphs": ["The RGB output gives deaf and hard-of-hearing players an additional way to notice changes in game audio. Possible display targets include a screen overlay and external LEDs. The initial output represents the overall spectrum. Identifying individual sound cues would require further processing."]
     }
+  ],
+  "links": [
+    { "label": "View LightMap on GitHub", "url": "https://github.com/loilipopi/LightMap" }
   ]
 }

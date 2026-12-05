@@ -1,3 +1,21 @@
+type Award = { title: string; organization: string; date: string; detail?: string };
+
+const awards: Award[] = [
+  { title: 'Second place, UBCEC Junior Design Competition', organization: 'UBC EUS', date: '2026' },
+  { title: 'Dean’s List', organization: 'University of British Columbia', date: '2026' },
+  {
+    title: 'Provincial Badminton Championship Qualifier',
+    organization: 'Archbishop Carney Regional Secondary School',
+    date: 'April 2023',
+    detail: 'Qualified with the school badminton team for the BC School Sports Provincial Championships after the VSSAA league season.',
+  },
+  {
+    title: 'Certificate of Distinction, Cayley Mathematics Contest',
+    organization: 'Archbishop Carney Regional Secondary School',
+    date: 'February 2022',
+  },
+];
+
 export const profile = {
   name: 'Kevin Wu',
   location: 'Vancouver, BC',
@@ -34,10 +52,7 @@ export const profile = {
       ],
     },
   ],
-  awards: [
-    { title: 'Second place, UBCEC Junior Design Competition', issuer: 'UBC EUS', year: '2026' },
-    { title: 'Dean’s List', issuer: 'University of British Columbia', year: '2026' },
-  ],
+  awards,
   skills: [
     { title: 'Programming languages', items: ['Java', 'Python', 'C', 'C#', 'MATLAB', 'RISC-V assembly'] },
     { title: 'Hardware and electronics', items: ['SystemVerilog', 'FPGA development', 'Digital circuit design', 'Hardware–software integration', 'Hardware testing and debugging'] },

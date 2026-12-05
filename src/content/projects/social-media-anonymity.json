@@ -1,9 +1,10 @@
 {
   "title": "Anonymity in trans and gender-diverse social media spaces",
   "category": "Academic research",
-  "period": "January 2026 – April 2026",
+  "subtitle": "Trolling and safe identity expression as discussed on Reddit",
+  "period": "April 12, 2026",
   "accent": "sand",
-  "summary": "A UBC research project examining online behaviour through a quantitative analysis of Reddit posts.",
+  "summary": "A UBC course paper about the role of anonymity in safe identity expression and responses to harassment in trans and gender-diverse Reddit communities.",
   "cover": "../../assets/social-media-anonymity.webp",
   "coverAlt": "Illustrated overlapping discussion boxes and groups of coloured squares",
   "coverCaption": "Editorial illustration",
@@ -11,12 +12,19 @@
   "order": 4,
   "sections": [
     {
-      "heading": "Methodology",
-      "paragraphs": ["I developed a quantitative research methodology and used Python to collect and analyze 794 Reddit posts across four online communities. I developed a dictionary-based framework for categorizing behavioural responses."]
+      "heading": "Study design",
+      "paragraphs": ["The study uses Python and dictionary-based text analysis to examine 794 posts from four Reddit communities. It counts mentions of proactive privacy measures, reactive responses to harassment, and language associated with psychological impact."]
     },
     {
-      "heading": "Research paper",
-      "paragraphs": ["I co-authored a paper documenting the methodology, findings, and discussion."]
+      "heading": "Findings and limitations",
+      "paragraphs": ["Terms associated with reactive responses, such as blocking and reporting, were the most common category across all four communities, appearing in about 46% to 59% of posts within each community. The paper discusses how this pattern reflects the work users do to manage their safety and where keyword counts fall short of capturing individual experiences."]
+    },
+    {
+      "heading": "Authors",
+      "paragraphs": ["Kevin Wu and Qingyi Huang wrote the paper for WRDS 150 at the University of British Columbia."]
     }
+  ],
+  "links": [
+    { "label": "Read the paper (PDF)", "url": "/papers/anonymity-in-trans-and-gender-diverse-social-media-spaces.pdf" }
   ]
 }

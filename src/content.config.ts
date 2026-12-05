@@ -22,7 +22,10 @@ const projects = defineCollection({
     })).default([]),
     links: z.array(z.object({
       label: z.string(),
-      url: z.url({ protocol: /^https?$/ }),
+      url: z.union([
+        z.url({ protocol: /^https?$/ }),
+        z.string().regex(/^\/(?!\/)[^\s\\]+$/),
+      ]),
     })).default([]),
   }),
 });

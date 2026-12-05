@@ -2,10 +2,16 @@
   "title": "Digital systems and hardware labs",
   "category": "Coursework",
   "accent": "slate",
-  "summary": "Coursework in digital systems and hardware laboratories.",
+  "summary": "A portfolio entry for digital systems and hands-on hardware laboratory coursework.",
   "cover": "../../assets/digital-systems.webp",
   "coverAlt": "Abstract circuit traces and components on drafting paper",
   "coverCaption": "Editorial illustration",
   "featured": true,
-  "order": 6
+  "order": 6,
+  "sections": [
+    {
+      "heading": "Lab materials",
+      "paragraphs": ["Descriptions and supporting materials for individual labs will be added here."]
+    }
+  ]
 }
