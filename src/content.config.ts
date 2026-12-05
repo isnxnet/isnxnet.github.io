@@ -9,7 +9,7 @@ const projects = defineCollection({
     category: z.string(),
     subtitle: z.string().optional(),
     period: z.string().optional(),
-    accent: z.enum(['sage', 'rose', 'blue']).default('sage'),
+    accent: z.enum(['mist', 'sand', 'slate']).default('mist'),
     summary: z.string().optional(),
     cover: image(),
     coverAlt: z.string(),

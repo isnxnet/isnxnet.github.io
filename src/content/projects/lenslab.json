@@ -3,7 +3,7 @@
   "category": "Personal project",
   "subtitle": "Photography management and image analysis",
   "period": "November 2026 – Present",
-  "accent": "blue",
+  "accent": "slate",
   "summary": "A Python desktop application in development for organizing, comparing, and analyzing digital photographs.",
   "cover": "../../assets/lenslab.webp",
   "coverAlt": "Two landscape studies beside an abstract tonal histogram",

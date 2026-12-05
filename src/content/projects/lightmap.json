@@ -3,7 +3,7 @@
   "category": "Team project",
   "subtitle": "Real-time audio-to-colour visualization",
   "period": "September 2026 – December 2026",
-  "accent": "rose",
+  "accent": "sand",
   "summary": "A real-time audio visualization project designed to make gaming audio more accessible.",
   "cover": "../../assets/lightmap.webp",
   "coverAlt": "A waveform above a series of coloured frequency bands",

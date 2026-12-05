@@ -89,7 +89,7 @@ const projects = (await getProjects()).filter((project) => project.data.featured
         </div>
         <div class="experience-extra">
           <h3 class="eyebrow">Interests &amp; activities</h3>
-          <ul class="interest-tags" data-accent="rose">{profile.activities.map((activity) => <li>{activity}</li>)}</ul>
+          <ul class="interest-tags" data-accent="sand">{profile.activities.map((activity) => <li>{activity}</li>)}</ul>
         </div>
       </div>
     </section>
@@ -98,7 +98,7 @@ const projects = (await getProjects()).filter((project) => project.data.featured
       <div class="section-heading">
         <h2 id="skills-title">Technical skills</h2>
       </div>
-      <dl class="skills-list" data-accent="blue">
+      <dl class="skills-list" data-accent="slate">
         {profile.skills.map(({ title, items }) => (
           <div><dt>{title}</dt><dd><ul class="interest-tags">{items.map((item) => <li>{item}</li>)}</ul></dd></div>
         ))}
