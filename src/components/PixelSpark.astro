@@ -1,0 +1,27 @@
+<span class="pixel-spark" aria-hidden="true"></span>
+
+<style>
+  .pixel-spark {
+    --pixel: 3px;
+    display: inline-block;
+    flex: 0 0 calc(5 * var(--pixel));
+    width: calc(5 * var(--pixel));
+    height: calc(5 * var(--pixel));
+    position: relative;
+  }
+
+  .pixel-spark::before {
+    content: '';
+    position: absolute;
+    top: calc(2 * var(--pixel));
+    left: calc(2 * var(--pixel));
+    width: var(--pixel);
+    height: var(--pixel);
+    background: currentColor;
+    box-shadow:
+      0 calc(-2 * var(--pixel)), 0 calc(-1 * var(--pixel)),
+      0 var(--pixel), 0 calc(2 * var(--pixel)),
+      calc(-2 * var(--pixel)) 0, calc(-1 * var(--pixel)) 0,
+      var(--pixel) 0, calc(2 * var(--pixel)) 0;
+  }
+</style>

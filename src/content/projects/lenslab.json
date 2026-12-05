@@ -1,9 +1,23 @@
 {
   "title": "LensLab",
-  "category": "Project",
+  "category": "Personal project",
+  "subtitle": "Photography management and image analysis",
+  "period": "November 2026 – Present",
+  "accent": "blue",
+  "summary": "A Python desktop application in development for organizing, comparing, and analyzing digital photographs.",
   "cover": "../../assets/lenslab.webp",
-  "coverAlt": "Illustration of light rays crossing on an optical axis",
+  "coverAlt": "Two landscape studies beside an abstract tonal histogram",
   "coverCaption": "Editorial illustration",
   "featured": true,
-  "order": 2
+  "order": 2,
+  "sections": [
+    {
+      "heading": "Photo comparison",
+      "paragraphs": ["I’m developing a desktop interface for managing a photo library and comparing images side by side."]
+    },
+    {
+      "heading": "Image analysis",
+      "paragraphs": ["The analysis tools I’m incorporating cover sharpness, exposure, noise, colour distribution, and EXIF metadata."]
+    }
+  ]
 }

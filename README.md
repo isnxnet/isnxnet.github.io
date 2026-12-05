@@ -23,13 +23,13 @@ npm run preview  # Serve the production build locally
 
 | What to change | Where to edit |
 | --- | --- |
-| Education, research interests and experience, skills, email, and social links | `src/data/profile.ts` |
+| Education, interests, volunteer roles, activities, awards, skills, and contact links | `src/data/profile.ts` |
 | Introductory and about copy | `src/pages/index.astro` |
 | Projects and case studies | `src/content/projects/*.json` |
 | Theme, typography, and layout | `src/styles/global.css` |
-| Résumé download | `public/kevin-wu-resume.pdf` and the `resume` entry in `src/data/profile.ts` |
+| Public résumé download | `public/kevin-wu-resume.pdf` and the `resume` path in `src/data/profile.ts` |
 
-Replace the placeholder résumé with the final PDF and set `resume.placeholder` to `false`. Add confirmed experience, tools, and contact information to `src/data/profile.ts`, then remove `skillsNote` once the skills list is complete. The research experience and direct contact placeholders disappear when those fields are filled in.
+The profile follows the supplied résumé’s education, technical projects, skills, volunteer experience, awards, and activities sections. When the source résumé changes, update `src/data/profile.ts`, the relevant project entries, and the public PDF. The public copy includes email and profile links and omits the phone number.
 
 ### Add a project
 
@@ -44,11 +44,11 @@ Replace the placeholder résumé with the final PDF and set `resume.placeholder`
   "cover": "../../assets/your-project.webp",
   "coverAlt": "Describe what the cover image shows",
   "featured": true,
-  "order": 5
+  "order": 7
 }
 ```
 
-Add a `summary` for the homepage and detail page, `sections` with `heading` and `paragraphs` fields for the case study, and `links` with `label` and `url` fields for public resources. The optional `coverCaption` can identify an illustration or credit an image. See `src/content.config.ts` for the full schema. The four initial covers are editorial illustrations.
+Add a `summary` for the homepage and detail page, `sections` with `heading` and `paragraphs` fields for the case study, and `links` with `label` and `url` fields for public resources. Optional fields include `subtitle`, `period`, `coverCaption`, and `accent` (`sage`, `rose`, or `blue`). The existing covers are editorial illustrations. See `src/content.config.ts` for the full schema.
 
 ## Deploy to GitHub Pages
 

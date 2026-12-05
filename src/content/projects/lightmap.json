@@ -1,9 +1,23 @@
 {
   "title": "LightMap",
-  "category": "Project",
+  "category": "Team project",
+  "subtitle": "Real-time audio-to-colour visualization",
+  "period": "September 2026 – December 2026",
+  "accent": "rose",
+  "summary": "A real-time audio visualization project designed to make gaming audio more accessible.",
   "cover": "../../assets/lightmap.webp",
-  "coverAlt": "Abstract topographic contour lines in sage green",
+  "coverAlt": "A waveform above a series of coloured frequency bands",
   "coverCaption": "Editorial illustration",
   "featured": true,
-  "order": 1
+  "order": 1,
+  "sections": [
+    {
+      "heading": "Signal processing",
+      "paragraphs": ["I co-developed the technical specifications and designed a pipeline for system audio capture, FFT spectrum analysis, and frequency-amplitude colour mapping."]
+    },
+    {
+      "heading": "Accessibility",
+      "paragraphs": ["I designed accessibility features and graphical interface improvements for players who are deaf or hard of hearing."]
+    }
+  ]
 }

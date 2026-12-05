@@ -7,6 +7,9 @@ const projects = defineCollection({
   schema: ({ image }) => z.object({
     title: z.string(),
     category: z.string(),
+    subtitle: z.string().optional(),
+    period: z.string().optional(),
+    accent: z.enum(['sage', 'rose', 'blue']).default('sage'),
     summary: z.string().optional(),
     cover: image(),
     coverAlt: z.string(),

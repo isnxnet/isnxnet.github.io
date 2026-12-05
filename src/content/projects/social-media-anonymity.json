@@ -1,0 +1,22 @@
+{
+  "title": "Anonymity in trans and gender-diverse social media spaces",
+  "category": "Academic research",
+  "period": "January 2026 – April 2026",
+  "accent": "rose",
+  "summary": "A UBC research project examining online behaviour through a quantitative analysis of Reddit posts.",
+  "cover": "../../assets/social-media-anonymity.webp",
+  "coverAlt": "Illustrated overlapping discussion boxes and groups of coloured squares",
+  "coverCaption": "Editorial illustration",
+  "featured": true,
+  "order": 4,
+  "sections": [
+    {
+      "heading": "Methodology",
+      "paragraphs": ["I developed a quantitative research methodology and used Python to collect and analyze 794 Reddit posts across four online communities. I developed a dictionary-based framework for categorizing behavioural responses."]
+    },
+    {
+      "heading": "Research paper",
+      "paragraphs": ["I co-authored a paper documenting the methodology, findings, and discussion."]
+    }
+  ]
+}

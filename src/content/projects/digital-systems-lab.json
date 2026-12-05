@@ -1,10 +1,11 @@
 {
   "title": "Digital systems and hardware labs",
   "category": "Coursework",
+  "accent": "blue",
   "summary": "Coursework in digital systems and hardware laboratories.",
   "cover": "../../assets/digital-systems.webp",
   "coverAlt": "Abstract circuit traces and components on drafting paper",
   "coverCaption": "Editorial illustration",
   "featured": true,
-  "order": 4
+  "order": 6
 }

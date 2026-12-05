@@ -1,0 +1,22 @@
+{
+  "title": "Academic research and literature management tool",
+  "category": "Personal project",
+  "period": "October 2026 – Present",
+  "accent": "sage",
+  "summary": "A desktop workspace in development for organizing academic publications and research materials.",
+  "cover": "../../assets/literature-management.webp",
+  "coverAlt": "Abstract sheets and linked nodes on sage drafting paper",
+  "coverCaption": "Editorial illustration",
+  "featured": true,
+  "order": 3,
+  "sections": [
+    {
+      "heading": "Research workspace",
+      "paragraphs": ["I’m designing an interactive workspace that brings document management and knowledge visualization together."]
+    },
+    {
+      "heading": "Relationships between publications",
+      "paragraphs": ["I’m exploring how graph-based views can represent connections between academic publications and research topics."]
+    }
+  ]
+}

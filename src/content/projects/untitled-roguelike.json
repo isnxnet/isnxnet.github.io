@@ -1,10 +1,22 @@
 {
   "title": "Untitled 2D action roguelike",
-  "category": "Game project",
-  "summary": "An untitled project in the 2D action roguelike genre.",
+  "category": "Personal project",
+  "period": "April 2025 – Present",
+  "accent": "sage",
+  "summary": "A Unity and C# game in development that combines platforming, combat, and interconnected dungeon environments.",
   "cover": "../../assets/roguelike.webp",
   "coverAlt": "Abstract pixel shapes arranged on a dark grid",
   "coverCaption": "Editorial illustration",
   "featured": true,
-  "order": 3
+  "order": 5,
+  "sections": [
+    {
+      "heading": "Gameplay systems",
+      "paragraphs": ["I’m designing character selection, weapon mechanics, enemy behaviour, loot generation, and item synergies."]
+    },
+    {
+      "heading": "Iteration",
+      "paragraphs": ["I’m testing and refining character movement, combat responsiveness, and interactions between gameplay systems."]
+    }
+  ]
 }

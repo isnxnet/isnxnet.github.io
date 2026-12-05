@@ -5,16 +5,16 @@ import Icon from './Icon.astro';
 import { projectUrl } from '../lib/projects';
 
 const { project } = Astro.props as { project: CollectionEntry<'projects'> };
-const { title, category, summary, cover } = project.data;
+const { title, category, summary, cover, accent } = project.data;
 ---
-<article class="project-card" data-reveal>
+<article class="project-card" data-accent={accent} data-reveal>
   <a class="project-card-link" href={projectUrl(project.id)} aria-labelledby={`title-${project.id}`}>
     <div class="project-card-image">
       <Image src={cover} alt="" widths={[400, 640, 960]} sizes="(max-width: 680px) 92vw, (max-width: 1280px) 46vw, 575px" />
     </div>
     <div class="project-card-copy">
       <div>
-        <p class="eyebrow">{category}</p>
+        <p class="pixel-tag">{category}</p>
         <h3 id={`title-${project.id}`}>{title}</h3>
         <p class="project-summary">{summary ?? 'Project overview pending.'}</p>
       </div>
