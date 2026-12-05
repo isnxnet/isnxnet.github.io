@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import { profile } from '../data/profile';
+
+const nav = [
+  { label: 'Projects', id: 'projects' },
+  { label: 'Research', id: 'research' },
+  { label: 'About', id: 'about' },
+  { label: 'Contact', id: 'contact' },
+];
+const onHome = Astro.url.pathname === '/';
+---
+<header class="site-header">
+  <div class="site-header-inner shell">
+    <a class="wordmark" href="/" aria-current={onHome ? 'page' : undefined}>
+      <span class="monogram" aria-hidden="true">KW</span>
+      <span>{profile.name}</span>
+    </a>
+    <nav class="primary-nav" aria-label="Main navigation">
+      {nav.map(({ label, id }) => <a href={onHome ? `#${id}` : `/#${id}`}>{label}</a>)}
+    </nav>
+    <div class="header-actions flex items-center">
+      <a class="resume-nav" href={onHome ? '#resume' : '/#resume'}>Résumé <Icon name="down" size={15} /></a>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" data-theme-toggle>
+        <span class="moon"><Icon name="moon" size={18} /></span>
+        <span class="sun"><Icon name="sun" size={18} /></span>
+      </button>
+    </div>
+  </div>
+</header>

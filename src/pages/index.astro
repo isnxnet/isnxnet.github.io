@@ -1,0 +1,127 @@
+---
+import { Image } from 'astro:assets';
+import waveStudy from '../assets/wave-study.webp';
+import Icon from '../components/Icon.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { githubUrl, profile } from '../data/profile';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getProjects } from '../lib/projects';
+
+const projects = (await getProjects()).filter((project) => project.data.featured);
+---
+<BaseLayout description="Kevin Wu is a Computer Engineering undergraduate at UBC interested in experimental engineering, applied physics, and creative technology.">
+  <section class="hero shell" aria-labelledby="intro-title">
+    <div class="hero-copy">
+      <p class="eyebrow hero-kicker"><span class="status-dot" aria-hidden="true"></span> Engineering portfolio</p>
+      <h1 id="intro-title">Kevin Wu<span>.</span></h1>
+      <p class="hero-role">Computer Engineering at UBC</p>
+      <p class="hero-description">I’m interested in experimental engineering, applied physics, and the possibilities that open up where electronics and creative technology meet.</p>
+      <div class="hero-actions flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a href="#projects" class="button button-primary">Explore projects <Icon name="arrow" /></a>
+        <a href="#about" class="text-link">About me <Icon name="up-right" size={15} /></a>
+      </div>
+    </div>
+    <figure class="hero-figure" data-reveal>
+      <div class="hero-plate">
+        <Image src={waveStudy} alt="A perspective wireframe showing intersecting wave ripples" widths={[560, 880, 1120]} sizes="(max-width: 760px) 92vw, (max-width: 1280px) 48vw, 580px" loading="eager" fetchpriority="high" />
+        <span class="plate-label" aria-hidden="true"><span>FIG. 01</span><span>WAVE STUDY</span></span>
+      </div>
+      <figcaption><span>Wave interference</span><span>Illustration</span></figcaption>
+    </figure>
+  </section>
+
+  <section id="projects" class="shell portfolio-section" aria-labelledby="projects-title">
+    <div class="section-heading project-heading">
+      <div>
+        <p class="eyebrow">Portfolio</p>
+        <h2 id="projects-title">Selected projects</h2>
+      </div>
+      <p>Personal projects and engineering coursework.</p>
+    </div>
+    <div class="project-grid grid grid-cols-1 gap-x-8 gap-y-11 sm:grid-cols-2">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  <section id="research" class="research-band" aria-labelledby="research-title">
+    <div class="shell section-split">
+      <div class="section-heading">
+        <p class="eyebrow">Areas of inquiry</p>
+        <h2 id="research-title">Research interests</h2>
+        <p>I’m curious about how physical phenomena become things we can measure, model, and build with.</p>
+      </div>
+      <div>
+        <dl class="interest-list">
+          {profile.researchInterests.map(({ title, description }) => (
+            <div><dt>{title}</dt><dd>{description}</dd></div>
+          ))}
+        </dl>
+        <div class="research-experience">
+          <h3 class="eyebrow">Research experience</h3>
+          {profile.researchExperience.length ? (
+            <dl class="experience-list">
+              {profile.researchExperience.map(({ title, description }) => (
+                <div><dt>{title}</dt><dd>{description}</dd></div>
+              ))}
+            </dl>
+          ) : <p>Research experience will be listed here when available.</p>}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="shell profile-sections">
+    <section id="skills" class="profile-section section-split" aria-labelledby="skills-title">
+      <div class="section-heading">
+        <p class="eyebrow">Coursework</p>
+        <h2 id="skills-title">Technical skills</h2>
+      </div>
+      <div>
+        <dl class="details-list">
+          {profile.skills.map(({ title, description }) => (
+            <div><dt>{title}</dt><dd>{description}</dd></div>
+          ))}
+        </dl>
+        {profile.skillsNote && <p class="muted mt-5">{profile.skillsNote}</p>}
+      </div>
+    </section>
+
+    <section id="about" class="profile-section section-split" aria-labelledby="about-title">
+      <div class="section-heading">
+        <p class="eyebrow">Background</p>
+        <h2 id="about-title">About me</h2>
+      </div>
+      <div class="about-copy">
+        <p>I’m {profile.name}, a Computer Engineering undergraduate at the {profile.university}. I’m drawn to hands-on engineering and the physics behind the devices we build, from electronics and semiconductor devices to photonics and sensing.</p>
+        <div class="education">
+          <h3 class="eyebrow">Education</h3>
+          <p class="education-school">{profile.university}</p>
+          <p>{profile.program}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="resume" class="resume-strip" aria-labelledby="resume-title">
+      <div>
+        <h2 id="resume-title">Résumé</h2>
+        {profile.resume.placeholder && <p>Placeholder PDF. A full résumé will be added here.</p>}
+      </div>
+      <a class="button button-secondary" href={profile.resume.href} download>
+        {profile.resume.placeholder ? 'Download placeholder' : 'Download résumé'} <Icon name="down" />
+      </a>
+    </section>
+  </div>
+
+  <section id="contact" class="contact-section shell" aria-labelledby="contact-title">
+    <div class="section-heading">
+      <p class="eyebrow">Contact</p>
+      <h2 id="contact-title">Get in touch.</h2>
+      {!profile.email && <p>Direct contact details to be added.</p>}
+    </div>
+    <div class="contact-links">
+      <a href={githubUrl}><Icon name="github" /><span>GitHub <span class="muted">/ {profile.github}</span></span><Icon name="up-right" size={17} /></a>
+      {profile.email && <a href={`mailto:${profile.email}`}><span>{profile.email}</span><Icon name="up-right" size={17} /></a>}
+      {profile.socials?.map(({ label, url }) => <a href={url}><span>{label}</span><Icon name="up-right" size={17} /></a>)}
+    </div>
+  </section>
+</BaseLayout>

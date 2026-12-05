@@ -1,0 +1,9 @@
+{
+  "title": "LensLab",
+  "category": "Project",
+  "cover": "../../assets/lenslab.webp",
+  "coverAlt": "Illustration of light rays crossing on an optical axis",
+  "coverCaption": "Editorial illustration",
+  "featured": true,
+  "order": 2
+}

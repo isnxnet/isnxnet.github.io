@@ -1,0 +1,9 @@
+{
+  "title": "LightMap",
+  "category": "Project",
+  "cover": "../../assets/lightmap.webp",
+  "coverAlt": "Abstract topographic contour lines in sage green",
+  "coverCaption": "Editorial illustration",
+  "featured": true,
+  "order": 1
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Untitled 2D action roguelike",
+  "category": "Game project",
+  "summary": "An untitled project in the 2D action roguelike genre.",
+  "cover": "../../assets/roguelike.webp",
+  "coverAlt": "Abstract pixel shapes arranged on a dark grid",
+  "coverCaption": "Editorial illustration",
+  "featured": true,
+  "order": 3
+}

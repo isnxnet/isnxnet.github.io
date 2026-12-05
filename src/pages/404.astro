@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+<BaseLayout title="Page not found" description="The requested portfolio page could not be found." noindex>
+  <div class="shell not-found">
+    <p class="eyebrow">404</p>
+    <h1>Page not found.</h1>
+    <a class="button button-primary" href="/"><Icon name="left" /> Return home</a>
+  </div>
+</BaseLayout>
