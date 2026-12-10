@@ -1,6 +1,6 @@
 {
-  "title": "2D Action Roguelike in Unity",
-  "category": "Personal project · In development",
+  "title": "AshBound",
+  "category": "Personal project",
   "subtitle": "An offline 2D action roguelite for Windows",
   "period": "April 2025 – Present",
   "accent": "mist",
@@ -19,5 +19,8 @@
       "heading": "Combat, loadouts, and seeds",
       "paragraphs": ["Movement includes air jumps, dashes, and downward attacks that can bounce off enemies. Players can carry two weapons, bind relics, and spend marks on supplies or upgrades. Runs can be replayed by seed, and the prototype supports keyboard and gamepad input."]
     }
+  ],
+  "links": [
+    { "label": "View AshBound on GitHub", "url": "https://github.com/isnxnet/AshBound" }
   ]
 }

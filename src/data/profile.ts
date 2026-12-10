@@ -54,8 +54,8 @@ export const profile = {
   awards,
   skills: [
     { title: 'Programming languages', items: ['Java', 'Python', 'C', 'C#', 'MATLAB', 'RISC-V assembly'] },
-    { title: 'Digital systems and electronics', items: ['SystemVerilog', 'FPGA development', 'Digital circuit design', 'Hardware–software integration', 'Hardware testing and debugging'] },
-    { title: 'Hardware labs and prototyping', items: ['Hardware laboratory coursework', 'Oscilloscopes', 'Signal generators', 'SMD soldering', 'Experimental measurement'] },
+    { title: 'Hardware and electronics', items: ['SystemVerilog', 'FPGA development', 'Digital circuit design', 'Hardware–software integration', 'Hardware testing and debugging'] },
+    { title: 'Laboratory and prototyping', items: ['Oscilloscopes', 'Signal generators', 'SMD soldering', 'Experimental measurement'] },
     { title: 'Engineering and development tools', items: ['Quartus Prime', 'QuestaSim', 'Fusion 360', 'Unity', 'Git and GitHub'] },
     { title: 'Research and analysis', items: ['Quantitative research', 'Computational modelling', 'Data collection and analysis'] },
   ],
