@@ -11,8 +11,8 @@
   --navy: #213448;
   --slate: #547792;
   --mist: #94b4c1;
-  --sand: #eae0cf;
-  --night: #0c1618;
+  --sand: #F3EDE3;
+  --night: #040E1E;
   --peach: #ffdccd;
   --paper: light-dark(var(--sand), var(--night));
   --panel: light-dark(color-mix(in srgb, var(--sand) 72%, var(--mist)), color-mix(in srgb, var(--night) 89%, var(--sand)));
