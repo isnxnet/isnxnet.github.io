@@ -1,8 +1,8 @@
 {
   "title": "LensLab",
-  "category": "Personal project",
+  "category": "Personal project · On hold",
   "subtitle": "A local desktop studio for photography",
-  "period": "November 2026 – Present",
+  "period": "Started November 2026",
   "accent": "slate",
   "summary": "A desktop photography application for organizing a library, measuring image characteristics, comparing up to four frames, and making non-destructive edits.",
   "cover": "../../assets/lenslab.webp",
