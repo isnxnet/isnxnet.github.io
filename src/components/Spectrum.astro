@@ -16,8 +16,8 @@ const bins = Array.from({length:128}, (_,i) => {
         <stop offset={i/8} stop-color={color}/>)}
     </linearGradient>
   </defs>
-  <rect width="600" height="360" fill="#192d28"/>
-  <g stroke="#445950" stroke-width=".85">
+  <rect width="600" height="360" fill="var(--plot)"/>
+  <g stroke="var(--plot-grid)" stroke-width=".85">
     {[0,1,2,3,4,5].map(i=><path d={`M54 ${50+50*i}h514`}/>)}
     {[0,1,2,3,4,5,6,7,8].map(i=><path d={`M${54+64*i} 50v250`}/>)}
   </g>

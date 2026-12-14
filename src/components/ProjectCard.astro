@@ -12,7 +12,7 @@ const {title,summary,tools,images,visual,tint,status} = project.data;
     {visual === 'spectrum' && <Spectrum/>}
     {visual === 'screen' && <Image src={images[0].src} widths={[460,760,1060]} sizes="(max-width:760px) 95vw, (max-width:1200px) 30vw, 375px" alt="" quality={86}/>}
     {visual === 'storage' && <img src="/sidenote.svg" width="64" height="64" loading="lazy" alt=""/>}
-    {visual === 'route' && <svg width="46" height="46" viewBox="0 0 32 32" fill="currentColor"><path d="M6 9h20v3h3v12h-5v-4H8v4H3V12h3z"/><path fill="#1c302b" d="M9 12h2v2h2v2h-2v2H9v-2H7v-2h2zm10 3h2v2h-2zm4-3h2v2h-2z"/></svg>}
+    {visual === 'route' && <svg width="46" height="46" viewBox="0 0 32 32" fill="currentColor"><path d="M6 9h20v3h3v12h-5v-4H8v4H3V12h3z"/><path fill="var(--game)" d="M9 12h2v2h2v2h-2v2H9v-2H7v-2h2zm10 3h2v2h-2zm4-3h2v2h-2z"/></svg>}
   </div>
   <div class="project-text">
     <h3><a href={projectUrl(project.id)}>{title}<Icon name="up-right" size={22}/></a></h3>

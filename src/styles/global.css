@@ -21,26 +21,34 @@
   --base:#edeee4;
   --mist:#c9d3c6;
   --sand:#e6d3be;
+  --plot:#192d28;
+  --plot-grid:#445950;
+  --game:#1c302b;
+  --sprite:#cad9c8;
   --display:'Instrument Serif',Georgia,serif;
   --mono:'IBM Plex Mono',monospace;
   --bar:78px;
 }
 :root[data-theme=dark] {
   color-scheme:dark;
-  --paper:#121b19;
+  --paper:#16171d;
   --ink:#f8f6ee;
-  --text:#d1d9ce;
-  --muted:#abbdb2;
-  --line:#35453f;
-  --accent:#ffa781;
-  --print:#ffa781;
-  --solid:#efdfbe;
+  --text:#d9d8de;
+  --muted:#b8b8c5;
+  --line:#3a3b47;
+  --accent:#ffad8b;
+  --print:#ffad8b;
+  --solid:#f2e4ce;
   --solid-hover:#f8f6ee;
-  --on-solid:#121b19;
-  --tint:#2e4039;
-  --base:#1b2824;
-  --mist:#425b4f;
-  --sand:#57473d;
+  --on-solid:#16171d;
+  --tint:#2d2e3a;
+  --base:#1e1f28;
+  --mist:#444a60;
+  --sand:#574642;
+  --plot:#212432;
+  --plot-grid:#494e63;
+  --game:#2b2e40;
+  --sprite:#c3c7df;
 }
 html {scroll-padding-top:var(--bar);scroll-behavior:smooth;}
 body {background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif;letter-spacing:-.016em;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -107,7 +115,7 @@ nav a[aria-current] {color:var(--ink);text-decoration:underline;text-underline-o
 .iris {background:var(--sand)}
 .preview.screen {border:1px solid var(--line)}
 .screen img {width:91%;border-radius:1px;box-shadow:0 9px 18px #0d162836;align-self:flex-start;margin-top:8%;transition:transform .45s}
-.spectrum {background:#192d28;width:100%}
+.spectrum {background:var(--plot);width:100%}
 .spectrum svg {transition:transform .45s}
 .project:hover .screen img {transform:translateY(-3%)}
 .project:hover .spectrum svg {transform:scale(1.035)}
@@ -129,7 +137,7 @@ nav a[aria-current] {color:var(--ink);text-decoration:underline;text-underline-o
 :is(.gallery[data-layout=list] .project,.gallery .project:nth-child(n+4)) .preview {width:105px;flex-shrink:0;aspect-ratio:1.5;border-radius:1px}
 .preview.storage {background:var(--sand)}
 .storage img {width:46%}
-.preview.route {background:#1c302b;color:#cad9c8}
+.preview.route {background:var(--game);color:var(--sprite)}
 :is(.gallery[data-layout=list] .project,.gallery .project:nth-child(n+4)) .project-text {padding:0;flex:1;display:grid;grid-template-columns:1fr auto;gap:5px 20px;align-items:center;padding-right:48px}
 :is(.gallery[data-layout=list] .project,.gallery .project:nth-child(n+4)) h3 {font-size:29px}
 :is(.gallery[data-layout=list] .project,.gallery .project:nth-child(n+4)) h3 svg {position:absolute;right:0;top:calc(50% - 11px)}
