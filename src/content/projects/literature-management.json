@@ -1,30 +1,49 @@
 {
   "title": "PaperWeb",
   "category": "Personal project",
-  "subtitle": "An offline research library and literature review workspace",
-  "period": "October 2026 – Present",
-  "accent": "mist",
-  "summary": "A desktop research library for collecting papers, annotating PDFs, tracing citations, and building source-linked literature reviews.",
-  "cover": "../../assets/literature-management.webp",
-  "coverAlt": "Abstract sheets and linked nodes on blue drafting paper",
-  "coverCaption": "Editorial illustration",
-  "featured": true,
+  "period": "Oct 2026 – present",
+  "summary": "An offline research library that connects PDF annotations, citation networks and literature reviews.",
   "order": 3,
+  "tools": [
+    "Python",
+    "PySide6",
+    "NetworkX"
+  ],
+  "tint": "iris",
+  "images": [
+    {
+      "src": "../../assets/literature-management.webp",
+      "alt": "PaperWeb graph with a selected study and its network of related papers",
+      "caption": "The knowledge graph in PaperWeb’s sample library."
+    },
+    {
+      "src": "../../assets/reader.webp",
+      "alt": "A sample PDF open in PaperWeb alongside its highlights and notes",
+      "caption": "The reader keeps annotations beside their source page."
+    }
+  ],
   "sections": [
     {
-      "heading": "Library and PDF reader",
-      "paragraphs": ["PaperWeb imports PDFs and bibliographic records into a local library. Full-text search covers papers, notes, and annotations. A result can open directly to the matching PDF page. The reader stores annotations and reading progress with the corresponding attachment."]
+      "heading": "Tracing a finding",
+      "body": "A literature review often separates a claim from its source. In PaperWeb, a cell in the review matrix links back to a PDF page or annotation. Full-text search also opens a match directly in the reader."
     },
     {
-      "heading": "Evidence and citation networks",
-      "paragraphs": ["A review matrix can connect observations to specific PDF pages or annotations. The knowledge graph displays papers, authors, and topics and distinguishes verified citation relationships from similarity and unverified references."]
+      "heading": "Mapping relationships",
+      "body": "The graph connects papers, authors, topics and notes. Separate link types distinguish verified citations from unconfirmed references and papers suggested by text similarity."
     },
     {
-      "heading": "Local storage and export",
-      "paragraphs": ["The full review workflow works offline. Libraries, annotations, and search indexes stay on the device. PaperWeb exports bibliographies, Markdown notes, review matrices, and reports. Optional literature discovery connects to Crossref, arXiv, and PubMed when enabled."]
+      "heading": "Keeping research portable",
+      "body": "The library, search index and annotations stay on the device. Researchers can export Markdown notes, bibliographies and review matrices, or take the graph into another tool with GraphML or GEXF."
     }
   ],
   "links": [
-    { "label": "View PaperWeb on GitHub", "url": "https://github.com/isnxnet/PaperWeb" }
+    {
+      "label": "GitHub repository",
+      "url": "https://github.com/isnxnet/PaperWeb"
+    },
+    {
+      "label": "Windows releases",
+      "url": "https://github.com/isnxnet/PaperWeb/releases"
+    }
   ]
 }

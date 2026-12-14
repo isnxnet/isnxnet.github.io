@@ -1,30 +1,32 @@
 {
   "title": "Anonymity in trans and gender-diverse social media spaces",
-  "category": "Academic research",
-  "subtitle": "Trolling and safe identity expression as discussed on Reddit",
-  "period": "April 12, 2026",
-  "accent": "sand",
-  "summary": "A UBC course paper about the role of anonymity in safe identity expression and responses to harassment in trans and gender-diverse Reddit communities.",
-  "cover": "../../assets/social-media-anonymity.webp",
-  "coverAlt": "Illustrated overlapping discussion boxes and groups of coloured squares",
-  "coverCaption": "Editorial illustration",
-  "featured": true,
-  "order": 4,
+  "category": "UBC · WRDS 150",
+  "period": "Apr 2026",
+  "summary": "We analysed 794 posts across four Reddit communities. In each community, language about responding to harassment appeared more often than language about prevention or psychological impact.",
+  "order": 6,
+  "tools": [
+    "Python",
+    "Text analysis"
+  ],
+  "visual": "study",
   "sections": [
     {
-      "heading": "Study design",
-      "paragraphs": ["The study uses Python and dictionary-based text analysis to examine 794 posts from four Reddit communities. It counts mentions of proactive privacy measures, reactive responses to harassment, and language associated with psychological impact."]
+      "heading": "Research question",
+      "body": "How do people in trans and gender-diverse communities describe the benefits and risks of anonymity? Qingyi Huang and I examined 794 Reddit posts for a WRDS 150 course paper at the University of British Columbia."
     },
     {
-      "heading": "Findings and limitations",
-      "paragraphs": ["Terms associated with reactive responses, such as blocking and reporting, were the most common category across all four communities, appearing in about 46% to 59% of posts within each community. The paper discusses how this pattern reflects the work users do to manage their safety and where keyword counts fall short of capturing individual experiences."]
+      "heading": "Method",
+      "body": "We used Python to count posts containing terms from three dictionaries. They covered proactive privacy measures, responses to harassment and psychological effects. We compared the share of posts matching each category across four communities."
     },
     {
-      "heading": "Authors",
-      "paragraphs": ["Kevin Wu and Qingyi Huang wrote the paper for WRDS 150 at the University of British Columbia."]
+      "heading": "Findings and limits",
+      "body": "Language about responding to harassment, including blocking and reporting, was the most common category in every community. It appeared in roughly 46% to 59% of posts per community. A keyword match captures language, so these percentages cannot establish how many people experienced harassment."
     }
   ],
   "links": [
-    { "label": "Read the paper (PDF)", "url": "/papers/anonymity-in-trans-and-gender-diverse-social-media-spaces.pdf" }
+    {
+      "label": "Read paper (PDF)",
+      "url": "/papers/anonymity-in-trans-and-gender-diverse-social-media-spaces.pdf"
+    }
   ]
 }

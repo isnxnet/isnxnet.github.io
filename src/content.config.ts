@@ -7,19 +7,22 @@ const projects = defineCollection({
   schema: ({ image }) => z.object({
     title: z.string(),
     category: z.string(),
-    subtitle: z.string().optional(),
-    period: z.string().optional(),
-    accent: z.enum(['mist', 'sand', 'slate']).default('mist'),
-    summary: z.string().optional(),
-    cover: image(),
-    coverAlt: z.string(),
-    coverCaption: z.string().optional(),
-    featured: z.boolean().default(false),
+    period: z.string(),
+    status: z.string().optional(),
+    summary: z.string(),
+    tools: z.array(z.string()).min(1),
     order: z.number().int().positive(),
+    visual: z.enum(['screen','spectrum','storage','route','study']).default('screen'),
+    tint: z.enum(['sky','iris']).default('sky'),
+    images: z.array(z.object({
+      src: image(),
+      alt: z.string(),
+      caption: z.string(),
+    })).default([]),
     sections: z.array(z.object({
       heading: z.string(),
-      paragraphs: z.array(z.string()).min(1),
-    })).default([]),
+      body: z.string(),
+    })).min(1),
     links: z.array(z.object({
       label: z.string(),
       url: z.union([
@@ -27,7 +30,8 @@ const projects = defineCollection({
         z.string().regex(/^\/(?!\/)[^\s\\]+$/),
       ]),
     })).default([]),
-  }),
+  }).refine(item => item.visual !== 'screen' || item.images.length > 0,
+    {message: 'Supply a screenshot or choose another visual.'}),
 });
 
 export const collections = { projects };

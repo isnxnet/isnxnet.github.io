@@ -1,0 +1,37 @@
+{
+  "title": "SideNote",
+  "category": "Personal project",
+  "period": "2026",
+  "summary": "A local notebook for Codex and DeepSeek Harness that collects tasks from checklists across project notes.",
+  "order": 4,
+  "tools": [
+    "TypeScript",
+    "Node.js",
+    "MCP"
+  ],
+  "visual": "storage",
+  "sections": [
+    {
+      "heading": "Inside the editor",
+      "body": "SideNote keeps a rich-text notebook alongside coding work. The Codex plugin pairs an MCP App panel with a local MCP server. The DeepSeek Harness version opens as a native panel and keeps notes in browser storage."
+    },
+    {
+      "heading": "From notes to tasks",
+      "body": "The Tasks view pulls checkboxes from across notes, including nested lists. Due dates, priorities and project filters make it possible to review open work without maintaining a second task list."
+    },
+    {
+      "heading": "Storage and recovery",
+      "body": "In Codex, the server writes versioned JSON files atomically and rotates backups for recovery. Users can export notes as JSON or Markdown. AI access starts disabled and requires an explicit opt-in."
+    }
+  ],
+  "links": [
+    {
+      "label": "Codex repository",
+      "url": "https://github.com/isnxnet/codex-sidenote"
+    },
+    {
+      "label": "DeepSeek Harness repository",
+      "url": "https://github.com/isnxnet/dsh-sidenote"
+    }
+  ]
+}

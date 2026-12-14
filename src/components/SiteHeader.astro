@@ -1,31 +1,69 @@
 ---
 import Icon from './Icon.astro';
 import { profile } from '../data/profile';
-
-const nav = [
-  { label: 'About', id: 'about' },
-  { label: 'Projects', id: 'projects' },
-  { label: 'Experience', id: 'experience' },
-  { label: 'Skills', id: 'skills' },
-  { label: 'Contact', id: 'contact' },
-];
-const onHome = Astro.url.pathname === '/';
+const sections = ['Projects','Research','About','Contact'];
 ---
-<header class="site-header">
-  <div class="site-header-inner shell">
-    <a class="wordmark" href="/" aria-current={onHome ? 'page' : undefined}>
-      <span class="monogram" aria-hidden="true">KW</span>
-      <span>{profile.name}</span>
-    </a>
-    <nav class="primary-nav" aria-label="Main navigation">
-      {nav.map(({ label, id }) => <a href={onHome ? `#${id}` : `/#${id}`}>{label}</a>)}
+<header class="mast">
+  <div class="shell mast-inner flex items-center justify-between">
+    <a class="logo" href="/" aria-label="Kevin Wu home"></a>
+    <nav id="navigation" aria-label="Main">
+      {sections.map(label => <a href={`/#${label.toLowerCase()}`}>{label}</a>)}
     </nav>
-    <div class="header-actions flex items-center">
-      <a class="resume-nav" href={onHome ? '#resume' : '/#resume'}>Résumé <Icon name="down" size={15} /></a>
-      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" data-theme-toggle>
-        <span class="moon"><Icon name="moon" size={18} /></span>
-        <span class="sun"><Icon name="sun" size={18} /></span>
+    <div class="utilities flex items-center">
+      <button type="button" class="theme icon-button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
+        <span class="moon"><Icon name="moon" size={20}/></span>
+        <span class="sun"><Icon name="sun" size={20}/></span>
+      </button>
+      <a class="resume-link" href={profile.resume} target="_blank" rel="noopener">Résumé <Icon name="up-right" size={16}/></a>
+      <button type="button" class="menu icon-button" aria-label="Navigation menu" aria-expanded="false" aria-controls="navigation">
+        <span class="open"><Icon name="menu" size={24}/></span>
+        <span class="dismiss"><Icon name="close" size={24}/></span>
       </button>
     </div>
   </div>
 </header>
+<script>
+  const bar = document.querySelector<HTMLElement>('.mast')!;
+  const trigger = bar.querySelector<HTMLButtonElement>('button.menu')!;
+  const nav = bar.querySelector('nav')!;
+  const setOpen = (open: boolean) => {
+    trigger.setAttribute('aria-expanded', String(open));
+    bar.classList.toggle('expanded', open);
+  };
+  trigger.addEventListener('click', () => {
+    setOpen(!bar.classList.contains('expanded'));
+    if (bar.classList.contains('expanded')) nav.querySelector('a')?.focus();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && bar.classList.contains('expanded')) {
+      setOpen(false);
+      trigger.focus();
+    }
+  });
+  document.addEventListener('click', e => {
+    if (!(e.target instanceof Node && trigger.contains(e.target))) setOpen(false);
+  });
+  bar.addEventListener('focusout', e => {
+    if (e.relatedTarget instanceof Node && !bar.contains(e.relatedTarget)) setOpen(false);
+  });
+  matchMedia('(min-width: 761px)').addEventListener('change', () => setOpen(false));
+
+  const links = [...nav.querySelectorAll('a')];
+  const sections = links.map(a => document.querySelector(a.hash));
+  if (sections.every(s => s)) {
+    let current = -1;
+    const highlight = () => {
+      const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
+      const active = end ? sections.length - 1 : sections.findLastIndex(s => s!.getBoundingClientRect().top <= innerHeight * .32);
+      if (active === current) return;
+      current = active;
+      links.forEach((link,i) => {
+        if (active === i) link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      });
+    };
+    highlight();
+    addEventListener('scroll', highlight, { passive: true });
+    addEventListener('resize', highlight);
+  }
+</script>

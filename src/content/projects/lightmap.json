@@ -1,26 +1,40 @@
 {
   "title": "LightMap",
   "category": "Team project",
-  "subtitle": "Real-time audio-to-colour visualization",
-  "period": "September 2026 – December 2026",
-  "accent": "sand",
-  "summary": "An accessibility project that turns a PC’s audio spectrum into a continuously updated colour signal for visual feedback during games.",
-  "cover": "../../assets/lightmap.webp",
-  "coverAlt": "A waveform above a series of coloured frequency bands",
-  "coverCaption": "Editorial illustration",
-  "featured": true,
+  "period": "Sep – Dec 2026",
+  "summary": "A Windows overlay that translates game audio into colour cues for deaf and hard-of-hearing players.",
   "order": 1,
+  "tools": [
+    "Python",
+    "FFT",
+    "WASAPI"
+  ],
+  "visual": "spectrum",
+  "images": [
+    {
+      "src": "../../assets/lightmap.webp",
+      "alt": "LightMap controls for playback, noise floor, frequency emphasis and overlay placement",
+      "caption": "The Windows control panel during playback, from the team’s demo."
+    }
+  ],
   "sections": [
     {
-      "heading": "From sound to colour",
-      "paragraphs": ["LightMap captures system audio and uses a fast Fourier transform (FFT) to estimate its frequency spectrum. It maps frequency and normalized amplitude onto a two-dimensional colour map and combines the sampled colours into one RGB output."]
+      "heading": "My contribution",
+      "body": "On a team of five, I built the application model and controller. The model tracks capture status, settings and the current RGB value. The controller coordinates playback capture, frequency analysis and the overlay, keeping the controls in sync when capture starts, stops or fails."
     },
     {
-      "heading": "Accessibility",
-      "paragraphs": ["The RGB output gives deaf and hard-of-hearing players an additional way to notice changes in game audio. Possible display targets include a screen overlay and external LEDs. The initial output represents the overall spectrum. Identifying individual sound cues would require further processing."]
+      "heading": "From playback to pixels",
+      "body": "LightMap reads Windows playback audio in 1,024-sample windows. A Hann window reduces spectral leakage before a fast Fourier transform splits the signal into frequency bins. Each bin above the noise floor samples a colour map at its log frequency and level in decibels. A power-weighted average produces one RGB value."
+    },
+    {
+      "heading": "Tuning the feedback",
+      "body": "Players can adjust the noise floor, emphasize specific frequency bands and smooth rapid colour changes. The overlay reflects the whole audio mix. Music and dialogue can mask quieter cues, so the controls let players tune the display for each game."
     }
   ],
   "links": [
-    { "label": "View LightMap on GitHub", "url": "https://github.com/loilipopi/LightMap" }
+    {
+      "label": "GitHub repository",
+      "url": "https://github.com/loilipopi/LightMap"
+    }
   ]
 }

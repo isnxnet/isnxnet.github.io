@@ -1,0 +1,29 @@
+---
+/* A fixed illustrative input, plotted at equal log-frequency intervals. */
+const peaks = [[.15,.095,.42],[.29,.042,.54],[.44,.085,.86],[.59,.034,.48],[.72,.06,.55],[.89,.06,.32]];
+const bins = Array.from({length:128}, (_,i) => {
+  const t = i/127;
+  const envelope = peaks.reduce((sum,[center,width,height]) =>
+    sum + height * Math.exp(-(((t-center)/width)**2)), .08);
+  const level = envelope * (.56 + .44*Math.cos(i*4.621)**2);
+  return { x: 56 + i*4, y: 300 - 254*level };
+});
+---
+<svg class="spectrum" role="img" aria-label="Illustrative frequency spectrum, with low frequencies in red and high frequencies in violet" viewBox="0 0 600 360">
+  <defs>
+    <linearGradient id="bands">
+      {['#ff5938','#ff9d21','#ffe442','#96fe45','#37f6ae','#27e5fb','#378aff','#906aff','#ec60e4'].map((color,i)=>
+        <stop offset={i/8} stop-color={color}/>)}
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="#0b1321"/>
+  <g stroke="#354155" stroke-width=".85">
+    {[0,1,2,3,4,5].map(i=><path d={`M54 ${50+50*i}h514`}/>)}
+    {[0,1,2,3,4,5,6,7,8].map(i=><path d={`M${54+64*i} 50v250`}/>)}
+  </g>
+  <g fill="#bbcadf" font-size="13" font-family="monospace">
+    {['0','−12','−24','−36','−48','−60'].map((n,i)=><text x="44" text-anchor="end" y={54+i*50}>{n}</text>)}
+    {['20 Hz','100','500','2k','10k','20k'].map((n,i)=><text x={[54,174,292,394,514,566][i]} text-anchor={i?'middle':'start'} y="326">{n}</text>)}
+  </g>
+  <path stroke="url(#bands)" stroke-width="2.7" d={bins.map(({x,y})=>`M${x} 300V${y.toFixed(1)}`).join('')}/>
+</svg>

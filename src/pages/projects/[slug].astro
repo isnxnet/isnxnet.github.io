@@ -1,58 +1,79 @@
 ---
 import { Image } from 'astro:assets';
-import type { GetStaticPaths } from 'astro';
-import type { CollectionEntry } from 'astro:content';
-import Icon from '../../components/Icon.astro';
+import type { InferGetStaticPropsType } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import MapDemo from '../../components/MapDemo.astro';
+import Flow from '../../components/Flow.astro';
 import { getProjects, projectUrl } from '../../lib/projects';
 
-export const getStaticPaths = (async () => {
+export async function getStaticPaths() {
   const projects = await getProjects();
-  return projects.map((project, index) => ({
-    params: { slug: project.id },
-    props: { project, next: projects.length > 1 ? projects[(index + 1) % projects.length] : undefined },
+  return projects.map(({id,data},i) => ({
+    params: {slug:id}, props: {project:data,next:projects[(i+1)%projects.length]},
   }));
-}) satisfies GetStaticPaths;
-
-const { project, next } = Astro.props as {
-  project: CollectionEntry<'projects'>;
-  next?: CollectionEntry<'projects'>;
-};
-const { title, category, subtitle, period, accent, summary, cover, coverAlt, coverCaption, sections, links } = project.data;
+}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { project, next } = Astro.props;
+const {title,category,period,tools,status,summary,images,visual,links,sections} = project;
+const research = visual === 'study';
 ---
-<BaseLayout title={title} description={summary ?? `${title} is a featured project in Kevin Wu’s engineering portfolio.`}>
-  <article class="detail shell" data-accent={accent}>
-    <a class="text-link" href="/#projects"><Icon name="left" size={17} /> Technical Projects</a>
-    <header class="detail-header">
-      <div class="project-meta">
-        <p class="pixel-tag">{category}</p>
-        {period && <p class="entry-date">{period}</p>}
-      </div>
+<BaseLayout title={title} description={summary}>
+  <article class="shell detail">
+    <a class="back" href={research ? '/#research':'/#projects'}><Icon name="left"/> {research ? 'Research':'Technical Projects'}</a>
+    <header>
+      <div class="label">{category} {status && <span> · {status}</span>}</div>
       <h1>{title}</h1>
-      {subtitle && <p class="detail-subtitle">{subtitle}</p>}
-      {summary && <p class="detail-summary">{summary}</p>}
-      {links.length > 0 && <ul class="detail-links" aria-label="Project links">{links.map(({ label, url }) => <li><a class="button button-secondary" href={url}>{label} <Icon name="up-right" size={16} /></a></li>)}</ul>}
+      <p>{summary}</p>
+      <div class="meta">{period} &nbsp; · &nbsp; {tools.join(' / ')}</div>
+      {links.length>0 && <div class="actions flex flex-wrap">
+        {links.map(({label,url})=><a href={url}>{label}<Icon name="up-right"/></a>)}
+      </div>}
     </header>
-    <figure class="detail-cover">
-      <Image src={cover} alt={coverAlt} widths={[640, 960, 1200]} sizes="(max-width: 1280px) 91vw, 1200px" loading="eager" />
-      {coverCaption && <figcaption>{coverCaption}</figcaption>}
-    </figure>
-    <div class="detail-body">
-      {sections.length ? sections.map(({ heading, paragraphs }) => (
-        <section>
+    {visual==='spectrum' && <MapDemo/>}
+    {(visual==='route'||visual==='storage') && <Flow route={visual==='route'}/>}
+    {sections.map(({heading,body},index) => {
+      const image = images[visual === 'spectrum' ? index - 1 : index];
+      return <>
+        {image && <figure class:list={['capture', {small:visual==='spectrum'}]}>
+          <a href={image.src.src} aria-label={`Full-size image. ${image.alt}`}>
+            <Image src={image.src} alt={image.alt} loading={index?'lazy':'eager'} quality={90}/>
+          </a>
+          <figcaption>{image.caption}</figcaption>
+        </figure>}
+        <section class="story" data-reveal>
           <h2>{heading}</h2>
-          {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          <p>{body}</p>
         </section>
-      )) : (
-        <section aria-labelledby="overview-title">
-          <h2 id="overview-title">Project notes</h2>
-          <p>Project details and supporting materials will be added here.</p>
-        </section>
-      )}
-    </div>
-    {next && <a class="next-project" href={projectUrl(next.id)}>
-      <span><span class="eyebrow">Next project</span><span class="next-title">{next.data.title}</span></span>
-      <Icon name="arrow" size={26} />
-    </a>}
+      </>;
+    })}
+    <a class="next" href={projectUrl(next.id)}>
+      <span class="label">Next {next.data.visual==='study'?'study':'project'}</span>
+      <span>{next.data.title}<Icon name="arrow" size={26}/></span>
+    </a>
   </article>
 </BaseLayout>
+<style>
+  .detail {max-width:900px;padding:50px 0 75px}
+  .back {display:inline-flex;gap:9px;align-items:center;font-weight:520;font-size:14px}
+  header {margin:50px 0 38px}
+  h1 {line-height:1.06;font-weight:565;letter-spacing:-.067em;font-size:clamp(39px,5.9vw,83px);margin:14px 0 22px;text-wrap:balance}
+  header p {font-size:clamp(19px,2.1vw,26px);letter-spacing:-.035em;line-height:1.45;max-width:48ch}
+  .meta {margin-top:22px}
+  .capture {margin:48px 0}
+  .capture a {display:block;border-radius:8px;overflow:hidden;cursor:zoom-in}
+  .capture img {margin:auto}
+  .small a {background:var(--base);padding:24px}
+  .detail :global(figcaption) {font-size:14px;color:var(--muted);margin-top:12px}
+  .story {display:grid;grid-template-columns:1fr 2fr;gap:36px;border-top:1px solid var(--line);padding-top:35px;margin-top:36px}
+  h2 {font-size:23px;line-height:1.35;letter-spacing:-.045em;font-weight:550}
+  .next {margin-top:70px;padding-top:30px;border-top:1px solid var(--line);display:block}
+  .next span+span {display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:clamp(23px,2.4vw,34px);line-height:1.2;letter-spacing:-.045em;font-weight:525;margin-top:12px}
+  .next :global(svg) {flex-shrink:0}
+  @media(max-width:760px){
+    .detail {padding:30px 0 44px}
+    .story {display:block;padding-top:22px;margin-top:24px}
+    header,.capture {margin:30px 0}
+    h2 {margin-bottom:10px}
+  }
+</style>

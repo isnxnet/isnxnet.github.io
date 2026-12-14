@@ -1,135 +1,79 @@
 ---
-import { Image } from 'astro:assets';
-import waveStudy from '../assets/wave-study.webp';
 import Icon from '../components/Icon.astro';
-import PixelSpark from '../components/PixelSpark.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import Terrain from '../components/Terrain.astro';
+import Projects from '../components/Projects.astro';
 import { githubUrl, profile } from '../data/profile';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getProjects } from '../lib/projects';
-
-const projects = (await getProjects()).filter((project) => project.data.featured);
+import { getProjects, projectUrl } from '../lib/projects';
+const studies = (await getProjects()).filter(p => p.data.visual === 'study');
 ---
-<BaseLayout description="Kevin Wu is a Computer Engineering undergraduate at UBC. Explore his projects, academic research, technical skills, and volunteer experience.">
-  <section class="hero shell" aria-labelledby="intro-title">
-    <div class="hero-copy">
-      <p class="eyebrow hero-kicker"><PixelSpark /> Engineering portfolio</p>
-      <h1 id="intro-title">Kevin Wu<span>.</span></h1>
-      <p class="hero-role">Computer Engineering at UBC</p>
-      <p class="hero-description">I’m interested in how we sense, measure, and visualize the physical world, from electronics and photonics to creative software.</p>
-      <div class="hero-actions flex flex-wrap items-center gap-x-6 gap-y-3">
-        <a href="#projects" class="button button-primary">Explore projects <Icon name="arrow" /></a>
-        <a href="#contact" class="text-link">Get in touch <Icon name="up-right" size={15} /></a>
+<BaseLayout description="Kevin Wu studies Computer Engineering at UBC in Vancouver. Explore projects in real-time signal processing, image analysis and research software.">
+  <section class="hero" aria-labelledby="intro">
+    <div class="shell relative">
+      <Terrain/>
+      <div class="hero-copy relative">
+        <p class="location label flex items-center"><Icon name="pin" size={16}/>{profile.location}</p>
+        <h1 id="intro">{profile.name}<span aria-hidden="true"></span></h1>
+        <p class="role">Computer Engineering at UBC</p>
+        <p class="intro">I build software that turns sound into colour, measures image quality and connects research papers.</p>
+        <div class="hero-actions flex items-center">
+          <a href="#projects" class="button">View projects <Icon name="south"/></a>
+          <a href={githubUrl} aria-label="GitHub profile" class="icon-button"><Icon name="github" size={23}/></a>
+          <a href={profile.linkedin} aria-label="LinkedIn profile" class="icon-button"><Icon name="linkedin" size={23}/></a>
+          <a href={`mailto:${profile.email}`} aria-label="Email Kevin" class="icon-button"><Icon name="mail" size={22}/></a>
+        </div>
       </div>
     </div>
-    <figure class="hero-figure" data-reveal>
-      <div class="hero-plate">
-        <Image src={waveStudy} alt="A perspective wireframe showing intersecting wave ripples" widths={[560, 880, 1120]} sizes="(max-width: 760px) 92vw, (max-width: 1280px) 48vw, 580px" loading="eager" fetchpriority="high" />
-        <span class="plate-label" aria-hidden="true"><span>WAVE SUPERPOSITION</span><PixelSpark /></span>
-      </div>
-      <figcaption><span>Interference between two circular waves</span><span>Illustration</span></figcaption>
-    </figure>
   </section>
-
-  <section id="about" class="about-band" aria-labelledby="about-title">
-    <div class="shell section-split">
-      <div class="section-heading about-intro">
-        <h2 id="about-title">About me</h2>
-        <p>I’m a Computer Engineering undergraduate at the University of British Columbia. I’m drawn to experimental engineering and the physics behind sensing, electronics, and hardware systems.</p>
-        <ul id="research" class="interest-tags" aria-label="Engineering interests">
-          {profile.engineeringInterests.map((interest) => <li>{interest}</li>)}
-        </ul>
-      </div>
-      <div class="education">
-        <h3 class="eyebrow">Education</h3>
-        <p class="education-school">{profile.university}</p>
-        <p>{profile.program}</p>
-        <dl class="education-details">
-          <div><dt>Graduation</dt><dd>{profile.graduation}</dd></div>
-          <div><dt>Relevant courses</dt><dd>{profile.courses.join(', ')}</dd></div>
+  <Projects/>
+  <section id="research" class="shell block-section split" aria-labelledby="research-title">
+    <h2 id="research-title" class="section-title">Research</h2>
+    <div>
+      {studies.map(({id,data}) => <article class="paper-entry" data-reveal>
+        <div class="label">{data.category} · {data.period}</div>
+        <h3><a href={projectUrl(id)}>{data.title}</a></h3>
+        <p>{data.summary}</p>
+        <div class="actions flex flex-wrap">
+          <a href={projectUrl(id)}>Study overview <Icon name="arrow"/></a>
+          {data.links.map(({label,url})=><a href={url}>{label} <Icon name="up-right"/></a>)}
+        </div>
+      </article>)}
+    </div>
+  </section>
+  <section id="about" class="shell block-section split" aria-labelledby="about-title">
+    <div class="about-nav">
+      <h2 id="about-title" class="section-title">About</h2>
+      <a href="#education">Education</a>
+      <a href="#skills">Technical skills</a>
+      <a href="#experience">Volunteer experience</a>
+      <a href="#awards">Awards &amp; distinctions</a>
+    </div>
+    <div class="bio">
+      <p>I’m a computer engineering undergraduate interested in photonics, semiconductor devices and the electronics behind sensing systems.</p>
+      <p>Outside class, I spend time on photography, digital illustration and badminton.</p>
+      <h3 id="education" class="label">Education</h3>
+      <h4>{profile.university}</h4>
+      <p>{profile.program} · {profile.graduation}</p>
+      <p>Coursework includes {profile.courses.slice(0,-1).join(', ')} and {profile.courses.at(-1)}.</p>
+      <div id="skills">
+        <h3 class="label">Technical skills</h3>
+        <dl>
+          {profile.skills.map(({title,items}) => <div><dt>{title}</dt><dd>{items.join(', ')}</dd></div>)}
         </dl>
       </div>
-    </div>
-  </section>
-
-  <section id="projects" class="shell portfolio-section" aria-labelledby="projects-title">
-    <div class="section-heading project-heading">
-      <h2 id="projects-title">Technical Projects</h2>
-      <p>Engineering, software, and academic research.</p>
-    </div>
-    <div class="project-grid grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2">
-      {projects.map((project) => <ProjectCard project={project} />)}
-    </div>
-  </section>
-
-  <div class="shell profile-sections">
-    <section id="experience" class="profile-section section-split" aria-labelledby="experience-title">
-      <div class="section-heading">
-        <h2 id="experience-title">Experience &amp; activities</h2>
-        <p>Volunteer leadership, peer mentoring, and activities outside class.</p>
+      <div id="experience">
+        <h3 class="label">Volunteer experience</h3>
+        {profile.experience.map(({organization,role,period,highlights}) => <article>
+          <h4>{organization}</h4>
+          <div class="meta">{role} · {period}</div>
+          <p>{highlights.join(' ')}</p>
+        </article>)}
       </div>
-      <div>
-        <h3 class="eyebrow">Volunteer experience</h3>
-        <div class="experience-list">
-          {profile.experience.map(({ role, organization, period, location, highlights }) => (
-            <article class="experience-entry">
-              <h4>{organization}</h4>
-              <p class="experience-role">{role}</p>
-              <p class="entry-date">{period} <span aria-hidden="true">·</span> {location}</p>
-              <ul class="experience-highlights">{highlights.map((highlight) => <li>{highlight}</li>)}</ul>
-            </article>
-          ))}
-        </div>
-        <div class="experience-extra">
-          <h3 class="eyebrow">Awards &amp; distinctions</h3>
-          <dl class="awards-list">
-            {profile.awards.map(({ title, organization, date, detail }) => (
-              <div>
-                <dt>{title}</dt>
-                <dd>
-                  <p>{organization} <span aria-hidden="true">·</span> {date}</p>
-                  {detail && <p>{detail}</p>}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-        <div class="experience-extra">
-          <h3 class="eyebrow">Interests &amp; activities</h3>
-          <ul class="interest-tags" data-accent="sand">{profile.activities.map((activity) => <li>{activity}</li>)}</ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills" class="profile-section section-split" aria-labelledby="skills-title">
-      <div class="section-heading">
-        <h2 id="skills-title">Technical skills</h2>
-      </div>
-      <dl class="skills-list" data-accent="slate">
-        {profile.skills.map(({ title, items }) => (
-          <div><dt>{title}</dt><dd><ul class="interest-tags">{items.map((item) => <li>{item}</li>)}</ul></dd></div>
-        ))}
-      </dl>
-    </section>
-
-    <section id="resume" class="resume-strip" aria-labelledby="resume-title">
-      <div>
-        <h2 id="resume-title"><PixelSpark /> Résumé</h2>
-        <p>Education, projects, technical skills, and volunteer experience.</p>
-      </div>
-      <a class="button button-secondary" href={profile.resume} download>Download résumé (PDF) <Icon name="down" /></a>
-    </section>
-  </div>
-
-  <section id="contact" class="contact-section shell" aria-labelledby="contact-title">
-    <div class="section-heading">
-      <h2 id="contact-title">Get in touch.</h2>
-      <p>{profile.location}</p>
-    </div>
-    <div class="contact-links">
-      <a href={`mailto:${profile.email}`}><Icon name="mail" /><span>{profile.email}</span><Icon name="up-right" size={17} /></a>
-      <a href={githubUrl}><Icon name="github" /><span>GitHub <span class="muted">/ {profile.github}</span></span><Icon name="up-right" size={17} /></a>
-      <a href={profile.linkedin}><Icon name="linkedin" /><span>LinkedIn</span><Icon name="up-right" size={17} /></a>
+      <h3 id="awards" class="label">Awards &amp; distinctions</h3>
+      <ul class="awards">
+        {profile.awards.map(({title,date,organization}) => <li><span>{title}<small>{organization}</small></span><span class="meta">{date}</span></li>)}
+      </ul>
+      <a class="button" href={profile.resume} download>Download résumé <Icon name="down"/></a>
     </div>
   </section>
 </BaseLayout>

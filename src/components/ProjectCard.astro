@@ -1,24 +1,22 @@
 ---
-import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import Icon from './Icon.astro';
+import { Image } from 'astro:assets';
 import { projectUrl } from '../lib/projects';
-
-const { project } = Astro.props as { project: CollectionEntry<'projects'> };
-const { title, category, summary, cover, accent } = project.data;
+import Icon from './Icon.astro';
+import Spectrum from './Spectrum.astro';
+const {project} = Astro.props as {project: CollectionEntry<'projects'>};
+const {title,summary,tools,images,visual,tint,status} = project.data;
 ---
-<article class="project-card" data-accent={accent} data-reveal>
-  <a class="project-card-link" href={projectUrl(project.id)} aria-labelledby={`title-${project.id}`}>
-    <div class="project-card-image">
-      <Image src={cover} alt="" widths={[400, 640, 960]} sizes="(max-width: 680px) 92vw, (max-width: 1280px) 46vw, 575px" />
-    </div>
-    <div class="project-card-copy">
-      <div>
-        <p class="pixel-tag">{category}</p>
-        <h3 id={`title-${project.id}`}>{title}</h3>
-        <p class="project-summary">{summary ?? 'Project overview pending.'}</p>
-      </div>
-      <span class="project-arrow" aria-hidden="true"><Icon name="up-right" size={21} /></span>
-    </div>
-  </a>
+<article class="project" data-reveal>
+  <div aria-hidden="true" class:list={['preview',visual,tint]}>
+    {visual === 'spectrum' && <Spectrum/>}
+    {visual === 'screen' && <Image src={images[0].src} widths={[460,760,1060]} sizes="(max-width:760px) 95vw, (max-width:1200px) 30vw, 375px" alt="" quality={86}/>}
+    {visual === 'storage' && <img src="/sidenote.svg" width="64" height="64" loading="lazy" alt=""/>}
+    {visual === 'route' && <svg width="46" height="46" viewBox="0 0 32 32" fill="currentColor"><path d="M6 9h20v3h3v12h-5v-4H8v4H3V12h3z"/><path fill="#172750" d="M9 12h2v2h2v2h-2v2H9v-2H7v-2h2zm10 3h2v2h-2zm4-3h2v2h-2z"/></svg>}
+  </div>
+  <div class="project-text">
+    <h3><a href={projectUrl(project.id)}>{title}<Icon name="up-right" size={22}/></a></h3>
+    <p>{summary}</p>
+    <div class="tools">{tools.join('  /  ')} {status && <span>{status}</span>}</div>
+  </div>
 </article>

@@ -1,0 +1,72 @@
+<figure class="demo">
+  <div class="chart">
+    <img src="/spectrum.png" alt="LightMap’s spectrum map, ranging from red to violet across frequency and fading to black at low levels" id="map" />
+    <span class="sample" hidden></span>
+  </div>
+  <div class="controls" hidden>
+    <label>Frequency <span id="hz"></span>
+      <input aria-label="Frequency" type="range" id="frequency" min="0" max="1000" value="630" />
+    </label>
+    <label>Level <span id="db"></span>
+      <input aria-label="Level" type="range" id="level" min="-60" max="0" value="-12" />
+    </label>
+    <div class="result"><span>Output</span><output for="level frequency"></output></div>
+  </div>
+  <figcaption>Single-bin simulation using LightMap’s spectrum map at a 48 kHz sample rate. <span class="hint">Adjust the frequency and level to sample a colour.</span></figcaption>
+</figure>
+<script>
+  const map = document.querySelector<HTMLImageElement>('#map');
+  if (map) {
+    const controls = document.querySelector<HTMLElement>('.controls')!;
+    const marker = document.querySelector<HTMLElement>('.sample')!;
+    const frequency = document.querySelector<HTMLInputElement>('#frequency')!;
+    const level = document.querySelector<HTMLInputElement>('#level')!;
+    const colour = document.querySelector('output')!;
+    const pixel = document.createElement('canvas').getContext('2d', {willReadFrequently:true})!;
+    pixel.canvas.width = pixel.canvas.height = 1;
+    const update = () => {
+      const x = frequency.valueAsNumber / 1000;
+      const y = -level.valueAsNumber / 60;
+      const hz = Math.round(20 * 1200 ** x);
+      const hzLabel = hz.toLocaleString('en-CA') + ' Hz';
+      document.querySelector('#hz')!.textContent = hzLabel;
+      document.querySelector('#db')!.textContent = level.value + ' dB';
+      frequency.setAttribute('aria-valuetext',hzLabel);
+      level.setAttribute('aria-valuetext',level.value + ' dB');
+      marker.style.left = x*100 + '%';
+      marker.style.top = y*100 + '%';
+      pixel.clearRect(0,0,1,1);
+      pixel.drawImage(map, -x*(map.naturalWidth-1), -y*(map.naturalHeight-1));
+      const [r,g,b] = pixel.getImageData(0,0,1,1).data;
+      colour.value = '#' + [r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
+      colour.style.setProperty('--chip',colour.value);
+    };
+    map.decode().then(() => {
+      controls.hidden = marker.hidden = false;
+      update();
+      controls.addEventListener('input',update);
+      map.addEventListener('click', event => {
+        const rect = map.getBoundingClientRect();
+        frequency.valueAsNumber = Math.round((event.clientX-rect.left)/rect.width*1000);
+        level.valueAsNumber = Math.round((rect.top-event.clientY)/rect.height*60);
+        update();
+      });
+    });
+  }
+</script>
+<style>
+  .demo {margin-top:36px}
+  .controls[hidden] ~ figcaption .hint {display:none}
+  .chart {position:relative;margin-inline:auto}
+  img {width:100%;height:clamp(160px,21vw,260px);cursor:crosshair;border-radius:7px}
+  .sample {position:absolute;transform:translate(-50%,-50%);width:20px;height:20px;border:3px solid white;border-radius:50%;box-shadow:0 1px 4px #0008;pointer-events:none}
+  .controls:not([hidden]) {display:flex;gap:26px;align-items:center;flex-wrap:wrap;padding:22px 0 10px}
+  label,.result {font-weight:520;font-size:14px;flex:1;min-width:160px}
+  label span,output {font:13px var(--mono)}
+  label span {float:right}
+  input {display:block;width:100%;margin-top:8px;accent-color:var(--blue);cursor:pointer}
+  .result {flex:none;min-width:auto}
+  output {display:flex;align-items:center;gap:8px;margin-top:5px}
+  output:before {content:'';background:var(--chip);width:20px;height:20px;border-radius:4px;border:1px solid var(--line)}
+  @media(max-width:680px){.controls:not([hidden]){display:grid;gap:14px}.result {display:flex;justify-content:space-between;align-items:center}}
+</style>

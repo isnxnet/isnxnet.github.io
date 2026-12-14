@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+import ProjectCard from './ProjectCard.astro';
+import { getProjects } from '../lib/projects';
+const projects = (await getProjects()).filter(p => p.data.visual !== 'study');
+---
+<section id="projects" class="shell block-section" aria-labelledby="projects-title">
+  <div class="projects-head flex justify-between items-center">
+    <h2 id="projects-title" class="section-title">Technical Projects</h2>
+    <div class="view-mode" role="group" aria-label="Project layout">
+      <button type="button" aria-label="Grid view" aria-pressed="true" data-mode="grid"><Icon name="grid" size={17}/><span>Grid</span></button>
+      <button type="button" aria-label="List view" aria-pressed="false" data-mode="list"><Icon name="list" size={17}/><span>List</span></button>
+    </div>
+  </div>
+  <div class="gallery" data-layout="grid">
+    {projects.map(project => <ProjectCard project={project}/>)}
+  </div>
+</section>
+<script>
+  const gallery = document.querySelector<HTMLElement>('.gallery')!;
+  const modes = document.querySelectorAll<HTMLButtonElement>('[data-mode]');
+  function setView(mode: string) {
+    gallery.dataset.layout = mode;
+    modes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
+  }
+  modes.forEach(button => button.addEventListener('click', () => {
+    setView(button.dataset.mode!);
+    try {sessionStorage.setItem('project-view',button.dataset.mode!);} catch {}
+  }));
+  try {if (sessionStorage.getItem('project-view') === 'list') setView('list');} catch {}
+</script>

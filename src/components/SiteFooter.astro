@@ -1,13 +1,49 @@
 ---
+import { profile, githubUrl } from '../data/profile';
 import Icon from './Icon.astro';
-import { githubUrl, profile } from '../data/profile';
 ---
-<footer class="site-footer">
-  <div class="shell flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-    <span class="font-mono text-xs">© {new Date().getUTCFullYear()} {profile.name}</span>
-    <div class="footer-links flex flex-wrap items-center gap-x-6 gap-y-3">
-      <a href={githubUrl}>GitHub <Icon name="up-right" size={14} /></a>
-      <a href="#top">Back to top <Icon name="up" size={14} /></a>
+<footer id="contact">
+  <div class="shell">
+    <div class="contact-body">
+      <div>
+        <h2 class="section-title">Contact</h2>
+        <div class="address flex items-center">
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <button hidden type="button" class="icon-button" title="Copy email address" aria-label="Copy email address" data-copy={profile.email}>
+            <Icon name="copy" size={21}/><Icon name="check" size={21}/>
+          </button>
+          <span role="status" class="sr-only"></span>
+        </div>
+      </div>
+      <div class="contact-links flex flex-wrap">
+        <a href={githubUrl}>GitHub <Icon name="up-right"/></a>
+        <a href={profile.linkedin}>LinkedIn <Icon name="up-right"/></a>
+        <a id="resume" href={profile.resume} download>Résumé <Icon name="down"/></a>
+      </div>
+    </div>
+    <div class="colophon flex items-center justify-between">
+      <span>© {new Date().getFullYear()} {profile.name}</span>
+      <a href="#top">Back to top <Icon name="up" size={16}/></a>
     </div>
   </div>
 </footer>
+<script>
+  const copy = document.querySelector<HTMLButtonElement>('[data-copy]')!;
+  if (navigator.clipboard?.writeText) {
+    copy.hidden = false;
+    const message = copy.nextElementSibling!;
+    let reset: ReturnType<typeof setTimeout>;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(copy.dataset.copy!);
+        message.textContent = 'Email address copied';
+        copy.classList.add('copied');
+        clearTimeout(reset);
+        reset = setTimeout(() => {copy.classList.remove('copied'); message.textContent = '';}, 2000);
+      } catch {
+        message.textContent = 'Copy unavailable. Select the email address to copy it.';
+        copy.hidden = true;
+      }
+    });
+  }
+</script>

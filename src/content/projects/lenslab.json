@@ -1,30 +1,45 @@
 {
   "title": "LensLab",
-  "category": "Personal project · On hold",
-  "subtitle": "A local desktop studio for photography",
-  "period": "Started November 2026",
-  "accent": "slate",
-  "summary": "A desktop photography application for organizing a library, measuring image characteristics, comparing up to four frames, and making non-destructive edits.",
-  "cover": "../../assets/lenslab.webp",
-  "coverAlt": "Two landscape studies beside an abstract tonal histogram",
-  "coverCaption": "Editorial illustration",
-  "featured": true,
+  "category": "Personal project",
+  "period": "Started Nov 2026",
+  "status": "On hold",
+  "summary": "A desktop photography tool for comparing sharpness, exposure and noise across up to four images.",
   "order": 2,
+  "tools": [
+    "Python",
+    "OpenCV",
+    "PySide6"
+  ],
+  "images": [
+    {
+      "src": "../../assets/lenslab.webp",
+      "alt": "LensLab analysing a synthetic mountain image with a histogram and image quality measurements",
+      "caption": "The analysis workspace with a synthetic test image and RGB histogram."
+    },
+    {
+      "src": "../../assets/editing.webp",
+      "alt": "LensLab preview and exposure adjustment controls",
+      "caption": "Edit controls preview changes while preserving the original file."
+    }
+  ],
   "sections": [
     {
-      "heading": "Library and workflow",
-      "paragraphs": ["LensLab imports photos in place, leaving the originals in their existing folders. The library supports tagging, ratings, virtual albums, and filters for camera, lens, dates, and other metadata. It runs locally without an account or network connection."]
+      "heading": "Measuring a frame",
+      "body": "LensLab pairs RGB and luminance histograms with clipping warnings, focus peaking and noise maps. A selection in the preview measures the corresponding crop at full resolution, so fine detail can be inspected without processing the entire image."
     },
     {
-      "heading": "Measurement and comparison",
-      "paragraphs": ["The analysis workspace provides histograms, clipping and focus overlays, detail and noise maps, and measurements on user-selected regions. Comparison views synchronize zoom and pan and can show a metadata and measurements table across four photos."]
+      "heading": "Comparing photographs",
+      "body": "Linked zoom, pan and selection keep the same region visible across four frames. Side-by-side views preserve each image’s proportions. Pixel differences and structural similarity comparisons require the photographer to confirm alignment first."
     },
     {
-      "heading": "Editing and output",
-      "paragraphs": ["Exposure, colour, and detail adjustments are stored as edit recipes. Exports render from the full-resolution source and can include edited images, contact sheets, and measurement reports. The application uses Python, PySide6, OpenCV, NumPy, and SQLite."]
+      "heading": "Preserving the original",
+      "body": "LensLab indexes files in place. It stores adjustments as edit recipes and renders exports from the full-resolution source. When a file moves, a SHA-256 check confirms its identity before the library reconnects its tags and edits."
     }
   ],
   "links": [
-    { "label": "View LensLab on GitHub", "url": "https://github.com/isnxnet/LensLab" }
+    {
+      "label": "GitHub repository",
+      "url": "https://github.com/isnxnet/LensLab"
+    }
   ]
 }

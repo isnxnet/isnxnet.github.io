@@ -1,0 +1,30 @@
+---
+const {route} = Astro.props as {route:boolean};
+const rows = route ? [
+ ['Levels 1–4','Entry','Encounters','Descent'],
+ ['Level 5','Entry','Encounters','Warden'],
+] : [
+ ['Codex','MCP panel','Local server','JSON file'],
+ ['DeepSeek Harness','Panel','Client','localStorage'],
+];
+---
+<figure>
+  <div class="diagram">
+    {rows.map(([name,...steps])=><div>
+      <p class="label">{name}</p>
+      <ol>{steps.map(step=><li>{step}</li>)}</ol>
+    </div>)}
+  </div>
+  <figcaption>{route ? 'Main route through the dungeon. Optional rooms branch off between encounters.' : 'Where each version of SideNote saves a note.'}</figcaption>
+</figure>
+<style>
+  figure {margin-top:36px}
+  .diagram {padding:clamp(16px,3vw,40px);background:var(--base);border-radius:10px}
+  .diagram div+div {margin-top:30px}
+  p.label {margin-bottom:10px;color:var(--blue);font-size:12px}
+  ol {display:flex;align-items:center;justify-content:space-between;gap:8%;font-weight:530;font-size:clamp(12px,1.4vw,16px)}
+  li {position:relative;flex:1;padding:15px 0;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:5px}
+  li:last-child {background:var(--tint);color:var(--blue)}
+  li+li:before {content:'→';position:absolute;left:-29%;width:29%;color:var(--blue)}
+  @media(max-width:440px){ol{font-size:11px;gap:6%}li+li:before{left:-22%;width:22%}}
+</style>

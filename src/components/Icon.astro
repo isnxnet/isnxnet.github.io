@@ -1,14 +1,22 @@
 ---
-type Name = 'arrow' | 'up-right' | 'down' | 'left' | 'sun' | 'moon' | 'github' | 'up' | 'mail' | 'linkedin';
+type Name = 'arrow' | 'up-right' | 'down' | 'left' | 'sun' | 'moon' | 'github' | 'up' | 'mail' | 'linkedin' | 'grid' | 'list' | 'pin' | 'south' | 'menu' | 'close' | 'copy' | 'check';
 const { name, size = 18 } = Astro.props as { name: Name; size?: number };
 const paths = {
+  grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  list: 'M8 5h13M8 12h13M8 19h13M3 5h.6M3 12h.6M3 19h.6',
+  pin: 'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+  south: 'M12 3v17m-7-7 7 7 7-7',
+  menu: 'M3 8h18M3 16h18',
+  close: 'M5 5l14 14M5 19 19 5',
+  copy: 'M8 8h13v13H8zM16 5V3H3v13h2',
+  check: 'M4 12l5 5L20 6',
   arrow: 'M4 12h15m-6-6 6 6-6 6',
   'up-right': 'M6 18 18 6M7 6h11v11',
   down: 'M12 4v12m-5-5 5 5 5-5M5 20h14',
   left: 'M20 12H5m6-6-6 6 6 6',
   up: 'M12 20V5m-6 6 6-6 6 6',
   mail: 'M3 5h18v14H3zM3 6l9 7 9-7',
-  linkedin: 'M5 9v10m0-14v.1M10 19V9m0 5a4 4 0 0 1 8 0v5',
+  linkedin: 'M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM7.5 10.5v6.6m0-10v.15m4 9.85v-6.6m0 2.9a2.75 2.75 0 0 1 5.5 0v3.7',
   sun: 'M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Z',
   moon: 'M20.9 13.3A8.9 8.9 0 0 1 10.7 3.1a9 9 0 1 0 10.2 10.2Z',
   github: 'M9 19c-4.3 1.4-4.3-2.2-6-2.7m12 5v-3.4c0-1 .1-1.5-.5-2 2.8-.3 5.7-1.4 5.7-6.2a4.8 4.8 0 0 0-1.3-3.3c.2-1 .2-2-.1-3 0 0-1.1-.3-3.5 1.3a13 13 0 0 0-6.6 0C6.3 3.1 5.2 3.4 5.2 3.4c-.3 1-.3 2.1-.1 3a4.8 4.8 0 0 0-1.3 3.3c0 4.8 2.9 5.9 5.7 6.2-.5.5-.6 1.1-.5 2v3.4',

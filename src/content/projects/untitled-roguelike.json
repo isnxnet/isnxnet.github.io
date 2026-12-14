@@ -1,23 +1,27 @@
 {
   "title": "2D Action Roguelike in Unity",
-  "category": "Personal project · In development",
-  "subtitle": "An offline 2D action roguelite for Windows",
-  "period": "April 2025 – Present",
-  "accent": "mist",
-  "summary": "A Unity and C# game about descending through an underground kingdom, fighting through linked platforming rooms, and assembling a loadout before taking on the Warden.",
-  "cover": "../../assets/roguelike.webp",
-  "coverAlt": "Abstract pixel shapes arranged on a dark grid",
-  "coverCaption": "Editorial illustration",
-  "featured": true,
+  "category": "Personal project",
+  "period": "Apr 2025 – present",
+  "status": "In development",
+  "summary": "A five-level dungeon prototype with reproducible layouts, branching rooms and equipment that carries between levels.",
   "order": 5,
+  "tools": [
+    "Unity",
+    "C#"
+  ],
+  "visual": "route",
   "sections": [
     {
-      "heading": "Sanctuary Hall and the Forgotten Prison",
-      "paragraphs": ["Players start in Sanctuary Hall, where they can try different weapons before entering the Forgotten Prison. The current prototype links five dungeon levels with encounters, vaults, vendors, and rest points leading up to the Warden."]
+      "heading": "Replaying a layout",
+      "body": "Each run starts with a seed that determines the layout of five connected levels. Replaying a seed recreates the route, making it possible to revisit the same platforming sequence or investigate a tricky room transition."
     },
     {
-      "heading": "Combat, loadouts, and seeds",
-      "paragraphs": ["Movement includes air jumps, dashes, and downward attacks that can bounce off enemies. Players can carry two weapons, bind relics, and spend marks on supplies or upgrades. Runs can be replayed by seed, and the prototype supports keyboard and gamepad input."]
+      "heading": "Choices between rooms",
+      "body": "Side paths lead to vendors, vaults and rest points. Health, equipment and upgrades carry between levels, so a detour can change the resources available for the final encounter."
+    },
+    {
+      "heading": "Movement and input",
+      "body": "Air jumps, dashes and downward bounces let players cross gaps in several ways. The prototype supports both keyboard and gamepad controls on Windows."
     }
   ]
 }
