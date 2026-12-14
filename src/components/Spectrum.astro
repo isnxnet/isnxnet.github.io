@@ -12,16 +12,16 @@ const bins = Array.from({length:128}, (_,i) => {
 <svg class="spectrum" role="img" aria-label="Illustrative frequency spectrum, with low frequencies in red and high frequencies in violet" viewBox="0 0 600 360">
   <defs>
     <linearGradient id="bands">
-      {['#ff5938','#ff9d21','#ffe442','#96fe45','#37f6ae','#27e5fb','#378aff','#906aff','#ec60e4'].map((color,i)=>
+      {['#f39b81','#f5bd8b','#fae0a1','#c1d7a7','#8ac7b5','#94cdd5','#91b3d9','#b1a6d0','#d5aacf'].map((color,i)=>
         <stop offset={i/8} stop-color={color}/>)}
     </linearGradient>
   </defs>
-  <rect width="600" height="360" fill="#0b1321"/>
-  <g stroke="#354155" stroke-width=".85">
+  <rect width="600" height="360" fill="#192d28"/>
+  <g stroke="#445950" stroke-width=".85">
     {[0,1,2,3,4,5].map(i=><path d={`M54 ${50+50*i}h514`}/>)}
     {[0,1,2,3,4,5,6,7,8].map(i=><path d={`M${54+64*i} 50v250`}/>)}
   </g>
-  <g fill="#bbcadf" font-size="13" font-family="monospace">
+  <g fill="#e7e3cd" font-size="13" font-family="monospace">
     {['0','−12','−24','−36','−48','−60'].map((n,i)=><text x="44" text-anchor="end" y={54+i*50}>{n}</text>)}
     {['20 Hz','100','500','2k','10k','20k'].map((n,i)=><text x={[54,174,292,394,514,566][i]} text-anchor={i?'middle':'start'} y="326">{n}</text>)}
   </g>

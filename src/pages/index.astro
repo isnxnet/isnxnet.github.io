@@ -5,6 +5,7 @@ import Projects from '../components/Projects.astro';
 import { githubUrl, profile } from '../data/profile';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getProjects, projectUrl } from '../lib/projects';
+const [givenName, ...familyName] = profile.name.split(' ');
 const studies = (await getProjects()).filter(p => p.data.visual === 'study');
 ---
 <BaseLayout description="Kevin Wu studies Computer Engineering at UBC in Vancouver. Explore projects in real-time signal processing, image analysis and research software.">
@@ -13,7 +14,7 @@ const studies = (await getProjects()).filter(p => p.data.visual === 'study');
       <Terrain/>
       <div class="hero-copy relative">
         <p class="location label flex items-center"><Icon name="pin" size={16}/>{profile.location}</p>
-        <h1 id="intro">{profile.name}<span aria-hidden="true"></span></h1>
+        <h1 id="intro">{givenName} <em>{familyName.join(' ')}</em><span aria-hidden="true">.</span></h1>
         <p class="role">Computer Engineering at UBC</p>
         <p class="intro">I build software that turns sound into colour, measures image quality and connects research papers.</p>
         <div class="hero-actions flex items-center">
