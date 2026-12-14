@@ -8,23 +8,23 @@
 }
 :root {
   --paper:#f8f6ee;
-  --ink:#1c302b;
-  --text:#3f4b46;
-  --muted:#54625b;
-  --line:#cacbc0;
+  --ink:#212432;
+  --text:#414657;
+  --muted:#575e74;
+  --line:#cbcbd0;
   --accent:#9a4027;
   --print:#c34f2d;
-  --solid:#1c302b;
-  --solid-hover:#39554a;
+  --solid:#212432;
+  --solid-hover:#444a60;
   --on-solid:#f8f6ee;
-  --tint:#e5e8dc;
-  --base:#edeee4;
-  --mist:#c9d3c6;
+  --tint:#e4e6ee;
+  --base:#eeedf0;
+  --mist:#cbd0df;
   --sand:#e6d3be;
-  --plot:#192d28;
-  --plot-grid:#445950;
-  --game:#1c302b;
-  --sprite:#cad9c8;
+  --plot:#212432;
+  --plot-grid:#494e63;
+  --game:#212432;
+  --sprite:#c3c7df;
   --display:'Instrument Serif',Georgia,serif;
   --mono:'IBM Plex Mono',monospace;
   --bar:78px;
